@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import importlib.metadata
 import json
@@ -219,21 +218,6 @@ class LocalVault:
         return "PRESERVED"
 
 
-def resolve_drive_credentials(env):
-    """Keep bundled credential compatibility; otherwise assemble existing OAuth secrets in memory."""
-    from pipelines.drive_preflight import DrivePreflightError
-    bundle = env.get("NVCPP_GOOGLE_AUTH_B64", "")
-    if bundle.strip():
-        return bundle
-    fields = {"client_id": "GOOGLE_CLIENT_ID", "client_secret": "GOOGLE_CLIENT_SECRET",
-              "refresh_token": "GOOGLE_REFRESH_TOKEN"}
-    missing = [name for name in fields.values() if not env.get(name, "").strip()]
-    if missing:
-        raise DrivePreflightError("Missing OAuth secret(s): " + ", ".join(missing))
-    info = {"type": "authorized_user", **{key: env[name] for key, name in fields.items()}}
-    return base64.b64encode(json.dumps(info).encode("utf-8")).decode("ascii")
-
-
 def drive_failure_code(exc):
     """Expose only fixed diagnostic labels, never credential material or provider error text."""
     from pipelines.drive_preflight import DrivePreflightError
@@ -241,7 +225,7 @@ def drive_failure_code(exc):
         return "DRIVE_SETUP_FAILED"
     message = str(exc).lower()
     for fragment, code in (
-        ("missing oauth secret", "OAUTH_SECRETS_MISSING"),
+        ("nvcpp_google_auth_b64 is not configured", "OAUTH_BUNDLE_MISSING"),
         ("invalid_client", "OAUTH_INVALID_CLIENT"),
         ("invalid_grant", "OAUTH_INVALID_GRANT"),
         ("lacks the drive scope", "DRIVE_SCOPE_OR_PERMISSION"),
@@ -261,7 +245,7 @@ class DriveVault:
     def __init__(self):
         from pipelines.drive_preflight import preflight_drive_access
         from pipelines.drive_vault import drive_service, find_children, create_folder, FOLDER_MIME
-        encoded = resolve_drive_credentials(os.environ)
+        encoded = os.environ.get("NVCPP_GOOGLE_AUTH_B64", "")
         parent = os.environ.get("NVCPP_DRIVE_PARENT_FOLDER_ID", "")
         preflight_drive_access(encoded_credentials=encoded, parent_folder_id=parent)
         self.service, _ = drive_service(encoded)
