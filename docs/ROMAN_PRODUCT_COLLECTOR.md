@@ -6,7 +6,7 @@ This is a separate evidence acquisition path. Existing six-hour readiness, synth
 
 1. Merge the reviewed PR after required checks pass.
 2. In Actions, select **NVCPP Roman Product Collector (pilot)**, then **Run workflow** on main.
-3. Existing repository secrets NVCPP_GOOGLE_AUTH_B64 and NVCPP_DRIVE_PARENT_FOLDER_ID must pass the no-write preflight. Do not enter credentials in the workflow form or notebook.
+3. The Roman workflow accepts either NVCPP_GOOGLE_AUTH_B64 or the existing three OAuth secrets GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REFRESH_TOKEN, plus NVCPP_DRIVE_PARENT_FOLDER_ID. The three-secret credential is assembled only in process memory; the bundled credential takes precedence when present. The no-write preflight must pass before acquisition. Do not enter credentials in the workflow form or notebook.
 4. Look for the run's **roman-collector-index** artifact. PAIR_PRESERVED indicates one public L1/L2 pair and the NASA preview passed the stated byte and storage checks. INCOMPLETE means inspect the errors. GitHub failure retains the staged evidence in a temporary 7-day quarantine artifact where available.
 5. In the configured Drive parent, look for NVCPP_Roman_Collector_v1. The folder contains checksum-prefixed objects and dated manifest content. No sharing permissions are changed.
 
@@ -22,7 +22,7 @@ Colab confirmed program 1061 and COM return metadata, G150 returns no rows, and 
 - Same bytes under the same original filename are not stored twice. Repeated product downloads can occur: prompt products can be revised in place, so a metadata-only equality check is not proof of unchanged bytes. This pilot is not a rotating program-wide collector.
 - The daily schedule at 09:15 UTC (03:15 CST, 04:15 CDT) is disabled by default at the job level. After a successful manual trial and review, set repository Actions variable NVCPP_ROMAN_COLLECTOR_ENABLED to true to permit scheduled acquisition; remove or set false to disable. Runs remain serialized on GitHub. Do not run Colab and Actions against the same vault simultaneously.
 - Public index currently consists of this document and per-run manifest artifacts (90 days). No heavy science files are committed to Git, no private Drive links are published, no automatic commits or permission changes. A durable public index should be deliberately published after verified acquisitions.
-- Exact product access, schema and credential success are not assumed. The collector does not open the ASDF model or run calibration. If a query or storage action fails, inspect the error type and preserved responses before retrying.
+- Exact product access, schema and credential success are not assumed. The collector does not open the ASDF model or run calibration. If a query or storage action fails, inspect the error type and preserved responses before retrying. Drive initialization failures also record a fixed drive_diagnostic code (such as OAUTH_INVALID_GRANT); no credentials or raw provider error text are written. The standalone legacy Drive preflight and hourly workflows still require NVCPP_GOOGLE_AUTH_B64; this change is isolated to Roman.
 
 ## Optional Colab pilot (instead of Actions)
 

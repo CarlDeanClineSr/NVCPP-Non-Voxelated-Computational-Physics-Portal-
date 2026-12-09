@@ -54,3 +54,23 @@ def test_observed_archive_identifiers():
     uncal, cal = product(1, 410464677), product(2, 212475371)
     assert exact_pair([uncal, cal], DATASET, 622940048) == [uncal, cal]
     assert exact_pair([uncal, cal], DATASET, 622940047) == []
+
+
+def test_oauth_secret_compatibility():
+    import base64
+    import json
+    from observatory.roman.collector import resolve_drive_credentials, drive_failure_code
+    from pipelines.drive_preflight import DrivePreflightError
+    fake = {"GOOGLE_CLIENT_ID": "test-id", "GOOGLE_CLIENT_SECRET": "test-secret",
+            "GOOGLE_REFRESH_TOKEN": "test-token"}
+    assert json.loads(base64.b64decode(resolve_drive_credentials(fake))) == {
+        "type": "authorized_user", "client_id": "test-id",
+        "client_secret": "test-secret", "refresh_token": "test-token"}
+    assert resolve_drive_credentials(dict(fake, NVCPP_GOOGLE_AUTH_B64="existing")) == "existing"
+    with pytest.raises(DrivePreflightError) as error:
+        resolve_drive_credentials({"GOOGLE_CLIENT_ID": "test-id"})
+    assert drive_failure_code(error.value) == "OAUTH_SECRETS_MISSING"
+    assert "test-id" not in str(error.value)
+    assert drive_failure_code(DrivePreflightError("invalid_grant")) == "OAUTH_INVALID_GRANT"
+    assert drive_failure_code(DrivePreflightError("invalid_client")) == "OAUTH_INVALID_CLIENT"
+    assert drive_failure_code(RuntimeError("private diagnostic")) == "DRIVE_SETUP_FAILED"
