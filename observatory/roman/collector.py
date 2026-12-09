@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import importlib.metadata
 import json
@@ -218,6 +219,23 @@ class LocalVault:
         return "PRESERVED"
 
 
+def roman_drive_bundle(env):
+    """Accept one encrypted GitHub secret containing JSON; encode only in memory."""
+    from pipelines.drive_preflight import DrivePreflightError, credential_shape
+    raw = env.get("NVCPP_ROMAN_AUTH_JSON", "")
+    if not raw.strip():
+        return env.get("NVCPP_GOOGLE_AUTH_B64", "")
+    try:
+        info = json.loads(raw)
+        if not isinstance(info, dict) or info.get("type") != "authorized_user":
+            raise ValueError("expected authorized_user")
+        encoded = base64.b64encode(raw.encode("utf-8")).decode("ascii")
+        credential_shape(encoded)
+    except (ValueError, DrivePreflightError):
+        raise DrivePreflightError("Roman JSON credential bundle is invalid") from None
+    return encoded
+
+
 def drive_failure_code(exc):
     """Expose only fixed diagnostic labels, never credential material or provider error text."""
     from pipelines.drive_preflight import DrivePreflightError
@@ -235,6 +253,7 @@ def drive_failure_code(exc):
         ("destination is not a folder", "DRIVE_DESTINATION_NOT_FOLDER"),
         ("parent_folder_id is not configured", "DRIVE_FOLDER_ID_MISSING"),
         ("base64", "OAUTH_BUNDLE_INVALID"),
+        ("roman json credential bundle is invalid", "OAUTH_BUNDLE_INVALID"),
     ):
         if fragment in message:
             return code
@@ -245,7 +264,7 @@ class DriveVault:
     def __init__(self):
         from pipelines.drive_preflight import preflight_drive_access
         from pipelines.drive_vault import drive_service, find_children, create_folder, FOLDER_MIME
-        encoded = os.environ.get("NVCPP_GOOGLE_AUTH_B64", "")
+        encoded = roman_drive_bundle(os.environ)
         parent = os.environ.get("NVCPP_DRIVE_PARENT_FOLDER_ID", "")
         preflight_drive_access(encoded_credentials=encoded, parent_folder_id=parent)
         self.service, _ = drive_service(encoded)
@@ -297,7 +316,7 @@ class DriveVault:
 
 def run(stage, vault_mode, local_root=None):
     stage.mkdir(parents=True, exist_ok=False)
-    report = {"collector_version": "1.0.2-pilot", "started_utc": utc(),
+    report = {"collector_version": "1.0.3-pilot", "started_utc": utc(),
               "query": QUERY, "mission": MISSION, "run_byte_limit": RUN_LIMIT,
               "vault_byte_limit": VAULT_LIMIT, "metadata_responses": [], "products": [],
               "errors": [], "storage": [], "status": "INCOMPLETE",
