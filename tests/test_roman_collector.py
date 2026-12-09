@@ -63,3 +63,22 @@ def test_drive_failure_diagnostics():
     assert drive_failure_code(DrivePreflightError("invalid_grant")) == "OAUTH_INVALID_GRANT"
     assert drive_failure_code(DrivePreflightError("invalid_client")) == "OAUTH_INVALID_CLIENT"
     assert drive_failure_code(RuntimeError("private diagnostic")) == "DRIVE_SETUP_FAILED"
+
+
+def test_roman_single_json_secret():
+    import base64
+    import json
+    from observatory.roman.collector import roman_drive_bundle, drive_failure_code
+    from pipelines.drive_preflight import DrivePreflightError
+    info = {"type": "authorized_user", "client_id": "dummy-client",
+            "client_secret": "dummy-secret", "refresh_token": "dummy-refresh"}
+    raw = json.dumps(info)
+    assert json.loads(base64.b64decode(roman_drive_bundle(
+        {"NVCPP_ROMAN_AUTH_JSON": raw, "NVCPP_GOOGLE_AUTH_B64": "old"}))) == info
+    assert roman_drive_bundle({"NVCPP_GOOGLE_AUTH_B64": "old"}) == "old"
+    assert roman_drive_bundle({}) == ""
+    for invalid in ("not-json", "[]", json.dumps({"type": "authorized_user"})):
+        with pytest.raises(DrivePreflightError) as error:
+            roman_drive_bundle({"NVCPP_ROMAN_AUTH_JSON": invalid})
+        assert drive_failure_code(error.value) == "OAUTH_BUNDLE_INVALID"
+        assert str(error.value) == "Roman JSON credential bundle is invalid"

@@ -30,6 +30,7 @@ jobs:
       - name: Acquire and preserve one bounded detector pair
         env:
           NVCPP_GOOGLE_AUTH_B64: ${{ secrets.NVCPP_GOOGLE_AUTH_B64 }}
+          NVCPP_ROMAN_AUTH_JSON: ${{ secrets.NVCPP_ROMAN_AUTH_JSON }}
           NVCPP_DRIVE_PARENT_FOLDER_ID: ${{ secrets.NVCPP_DRIVE_PARENT_FOLDER_ID }}
         run: python -m observatory.roman.collector --stage roman_collector_stage --vault drive
       - name: Preserve public run index

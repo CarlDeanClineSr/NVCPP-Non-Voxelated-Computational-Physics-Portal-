@@ -6,9 +6,24 @@ This is a separate evidence acquisition path. Existing six-hour readiness, synth
 
 1. Merge the reviewed PR after required checks pass.
 2. In Actions, select **NVCPP Roman Product Collector (pilot)**, then **Run workflow** on main.
-3. The Roman workflow requires NVCPP_GOOGLE_AUTH_B64 and NVCPP_DRIVE_PARENT_FOLDER_ID. The no-write preflight must pass before acquisition. Follow [Drive vault setup](DRIVE_VAULT_SETUP.md) and [Drive preflight](DRIVE_PREFLIGHT.md); the legacy split-secret workflow format is prohibited by the repository security scan. Do not enter credentials in the workflow form or notebook.
+3. The Roman workflow requires NVCPP_DRIVE_PARENT_FOLDER_ID and one bundled credential: NVCPP_ROMAN_AUTH_JSON (preferred when present) or the existing NVCPP_GOOGLE_AUTH_B64. The no-write preflight must pass before acquisition. Follow [Drive vault setup](DRIVE_VAULT_SETUP.md) and [Drive preflight](DRIVE_PREFLIGHT.md); the legacy split-secret workflow format is prohibited by the repository security scan. Do not enter credentials in the workflow form or notebook.
 4. Look for the run's **roman-collector-index** artifact. PAIR_PRESERVED indicates one public L1/L2 pair and the NASA preview passed the stated byte and storage checks. INCOMPLETE means inspect the errors. GitHub failure retains the staged evidence in a temporary 7-day quarantine artifact where available.
 5. In the configured Drive parent, look for NVCPP_Roman_Collector_v1. The folder contains checksum-prefixed objects and dated manifest content. No sharing permissions are changed.
+
+## Browser-only Roman credential setup
+
+Create the repository Actions secret `NVCPP_ROMAN_AUTH_JSON` and enter a single JSON object directly in the Secret field (replace the placeholders privately in that field):
+
+```json
+{
+  "type": "authorized_user",
+  "client_id": "YOUR_CLIENT_ID",
+  "client_secret": "YOUR_CLIENT_SECRET",
+  "refresh_token": "YOUR_REFRESH_TOKEN"
+}
+```
+
+Use the refresh token issued to that exact OAuth client, not the short-lived access token. The JSON is a single encrypted repository secret, not a repository file. Never paste actual credentials in chat, issues, PRs, source, logs or notebooks. The collector encodes the bundle in memory and passes it to the existing no-write preflight. No manual Base64 encoding is necessary. The JSON option takes precedence if both secrets are present; invalid JSON fails closed. The existing split-secret prohibition remains unchanged.
 
 ## December 9 archive diagnostic
 
@@ -22,7 +37,7 @@ Colab confirmed program 1061 and COM return metadata, G150 returns no rows, and 
 - Same bytes under the same original filename are not stored twice. Repeated product downloads can occur: prompt products can be revised in place, so a metadata-only equality check is not proof of unchanged bytes. This pilot is not a rotating program-wide collector.
 - The daily schedule at 09:15 UTC (03:15 CST, 04:15 CDT) is disabled by default at the job level. After a successful manual trial and review, set repository Actions variable NVCPP_ROMAN_COLLECTOR_ENABLED to true to permit scheduled acquisition; remove or set false to disable. Runs remain serialized on GitHub. Do not run Colab and Actions against the same vault simultaneously.
 - Public index currently consists of this document and per-run manifest artifacts (90 days). No heavy science files are committed to Git, no private Drive links are published, no automatic commits or permission changes. A durable public index should be deliberately published after verified acquisitions.
-- Exact product access, schema and credential success are not assumed. The collector does not open the ASDF model or run calibration. If a query or storage action fails, inspect the error type and preserved responses before retrying. Drive initialization failures also record a fixed drive_diagnostic code (such as OAUTH_INVALID_GRANT); no credentials or raw provider error text are written. The standalone Drive preflight and hourly workflows use the same bundled credential contract.
+- Exact product access, schema and credential success are not assumed. The collector does not open the ASDF model or run calibration. If a query or storage action fails, inspect the error type and preserved responses before retrying. Drive initialization failures also record a fixed drive_diagnostic code (such as OAUTH_INVALID_GRANT); no credentials or raw provider error text are written. The standalone Drive preflight and hourly workflows still use NVCPP_GOOGLE_AUTH_B64; the Roman JSON option is isolated to the Roman workflow.
 
 ## Optional Colab pilot (instead of Actions)
 
