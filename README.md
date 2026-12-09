@@ -14,7 +14,7 @@ Raw evidence is preserved before interpretation. For every acquisition path, ret
 
 NVCPP does not reserve interpretation for one school of thought. Separate observations, source processing, mathematical transformations, physical inferences, and hypotheses. Preserve more than one physically admissible explanation when the evidence does not distinguish them. Compare competing explanations against the same measurements, dimensional consistency, instrument limitations, independent observations, controls, and testable predictions. Neither academic status nor novelty is evidence by itself; an alternative is not accepted merely because it is alternative, and a conventional explanation is not accepted merely because it is conventional. Record what would distinguish the explanations and what remains unresolved.
 
-NVCPP is the clean successor to the useful parts of the LUFT Portal. It keeps the LUFT learning-loop idea—observe, calculate, chart, report, question, and return—but excludes the old repository bulk and prevents unrelated data domains from being mixed together.
+NVCPP is the clean successor to the useful parts of the LUFT Portal. It keeps the learning-loop idea—observe, calculate, chart, report, question, and return—but excludes the old repository bulk and prevents unrelated data domains from being mixed together.
 
 1. What the program is for
 
