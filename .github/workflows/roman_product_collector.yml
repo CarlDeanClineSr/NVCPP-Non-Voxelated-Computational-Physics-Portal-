@@ -1,0 +1,51 @@
+name: NVCPP Roman Product Collector (pilot)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 9 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nvcpp-roman-product-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.NVCPP_ROMAN_COLLECTOR_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install collector dependencies
+        run: python -m pip install -r requirements.txt astroquery==0.4.12
+      - name: Run offline collector tests
+        run: python -m pytest -q tests/test_roman_collector.py
+      - name: Acquire and preserve one bounded detector pair
+        env:
+          NVCPP_GOOGLE_AUTH_B64: ${{ secrets.NVCPP_GOOGLE_AUTH_B64 }}
+          NVCPP_DRIVE_PARENT_FOLDER_ID: ${{ secrets.NVCPP_DRIVE_PARENT_FOLDER_ID }}
+        run: python -m observatory.roman.collector --stage roman_collector_stage --vault drive
+      - name: Preserve public run index
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: roman-collector-index-${{ github.run_id }}-${{ github.run_attempt }}
+          path: roman_collector_stage/roman_collector_manifest.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Preserve staging on failed intake
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: roman-collector-quarantine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: roman_collector_stage/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
