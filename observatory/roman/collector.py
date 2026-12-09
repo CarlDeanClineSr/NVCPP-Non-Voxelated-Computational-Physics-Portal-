@@ -16,7 +16,8 @@ from urllib.parse import urlsplit
 import requests
 
 PROGRAM = 1061
-FILTER = "G150"
+FILTER = "GRISM"  # MAST archive identifier for the G150 optical element
+OBSERVATION_DATES = ("2026-10-26", "2026-10-27")
 MISSION = "roman_wfi"
 RUN_LIMIT = 5_000_000_000
 VAULT_LIMIT = 100_000_000_000
@@ -24,11 +25,9 @@ METADATA_LIMIT = 20_000_000
 GALLERY = "https://science.nasa.gov/asset/roman/abell-3128/"
 PREVIEW = "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/releases/2026/12/STScI-01M8YEM6DKGDVYNZAXYC0F3DBX.jpg?fit=clip&h=867&w=1280"
 RETRIEVE = "https://mast.stsci.edu/search/roman_wfi/api/v0.1/retrieve_product"
-QUERY = dict(program=PROGRAM, program_category="COM", dataset_category="detector",
-             optical_element=FILTER, exposure_start_time="2026-10-26 00:00:00..2026-10-28 00:00:00",
-             limit=5, select_cols=["fileSetName", "detector", "productLevel",
-                                   "optical_element", "program", "exposure_start_time",
-                                   "instrument_name"])
+QUERY = dict(program=PROGRAM, optical_element=FILTER, limit=10,
+             select_cols=["fileSetName", "detector", "productLevel", "dataset_category",
+                          "optical_element", "program", "exposure_start_time", "instrument_name"])
 VAULT_NAME = "NVCPP_Roman_Collector_v1"
 
 
@@ -53,6 +52,20 @@ def safe_name(name):
     if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,180}", name) or name in {".", ".."}:
         raise ValueError("unsafe product filename")
     return name
+
+
+def eligible_dataset(row):
+    """Validate returned identity, category and observation date locally."""
+    if (str(row.get("program")) != str(PROGRAM)
+            or str(row.get("optical_element", "")).upper() != FILTER
+            or str(row.get("instrument_name", "")).upper() != "WFI"
+            or row.get("dataset_category") != "detector"
+            or str(row.get("exposure_start_time", ""))[:10] not in OBSERVATION_DATES):
+        return None
+    dataset = safe_name(row.get("fileSetName"))
+    if dataset.startswith("r01061") and dataset.endswith("_grism"):
+        return dataset
+    return None
 
 
 def exact_pair(products, dataset, budget):
@@ -261,7 +274,7 @@ class DriveVault:
 
 def run(stage, vault_mode, local_root=None):
     stage.mkdir(parents=True, exist_ok=False)
-    report = {"collector_version": "1.0.0-pilot", "started_utc": utc(),
+    report = {"collector_version": "1.0.1-pilot", "started_utc": utc(),
               "query": QUERY, "mission": MISSION, "run_byte_limit": RUN_LIMIT,
               "vault_byte_limit": VAULT_LIMIT, "metadata_responses": [], "products": [],
               "errors": [], "storage": [], "status": "INCOMPLETE",
@@ -297,12 +310,10 @@ def run(stage, vault_mode, local_root=None):
             if not isinstance(rows, list):
                 raise ValueError("unexpected MAST result schema")
             for row in rows:
-                if (str(row.get("program")) == str(PROGRAM)
-                        and row.get("optical_element") == FILTER
-                        and row.get("instrument_name") == "WFI"):
-                    dataset = safe_name(row.get("fileSetName"))
-                    if dataset.startswith("r01061") and dataset.endswith("_g150"):
-                        datasets.append(dataset)
+                dataset = eligible_dataset(row)
+                if dataset:
+                    datasets.append(dataset)
+        report["returned_metadata_rows"] = sum(len(response["results"]) for response in responses)
         report["candidate_datasets"] = sorted(set(datasets))
         selected = []
         for i, dataset in enumerate(report["candidate_datasets"][:5]):
