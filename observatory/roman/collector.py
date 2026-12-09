@@ -218,6 +218,29 @@ class LocalVault:
         return "PRESERVED"
 
 
+def drive_failure_code(exc):
+    """Expose only fixed diagnostic labels, never credential material or provider error text."""
+    from pipelines.drive_preflight import DrivePreflightError
+    if not isinstance(exc, DrivePreflightError):
+        return "DRIVE_SETUP_FAILED"
+    message = str(exc).lower()
+    for fragment, code in (
+        ("nvcpp_google_auth_b64 is not configured", "OAUTH_BUNDLE_MISSING"),
+        ("invalid_client", "OAUTH_INVALID_CLIENT"),
+        ("invalid_grant", "OAUTH_INVALID_GRANT"),
+        ("lacks the drive scope", "DRIVE_SCOPE_OR_PERMISSION"),
+        ("not identify a folder", "DRIVE_FOLDER_NOT_VISIBLE"),
+        ("cannot add child", "DRIVE_FOLDER_NOT_WRITABLE"),
+        ("destination is in trash", "DRIVE_FOLDER_TRASHED"),
+        ("destination is not a folder", "DRIVE_DESTINATION_NOT_FOLDER"),
+        ("parent_folder_id is not configured", "DRIVE_FOLDER_ID_MISSING"),
+        ("base64", "OAUTH_BUNDLE_INVALID"),
+    ):
+        if fragment in message:
+            return code
+    return "DRIVE_PREFLIGHT_FAILED"
+
+
 class DriveVault:
     def __init__(self):
         from pipelines.drive_preflight import preflight_drive_access
@@ -274,7 +297,7 @@ class DriveVault:
 
 def run(stage, vault_mode, local_root=None):
     stage.mkdir(parents=True, exist_ok=False)
-    report = {"collector_version": "1.0.1-pilot", "started_utc": utc(),
+    report = {"collector_version": "1.0.2-pilot", "started_utc": utc(),
               "query": QUERY, "mission": MISSION, "run_byte_limit": RUN_LIMIT,
               "vault_byte_limit": VAULT_LIMIT, "metadata_responses": [], "products": [],
               "errors": [], "storage": [], "status": "INCOMPLETE",
@@ -291,7 +314,14 @@ def run(stage, vault_mode, local_root=None):
                 report["package_versions"][package] = importlib.metadata.version(package)
             except importlib.metadata.PackageNotFoundError:
                 report["package_versions"][package] = None
-        vault = DriveVault() if vault_mode == "drive" else LocalVault(local_root)
+        if vault_mode == "drive":
+            try:
+                vault = DriveVault()
+            except Exception as exc:
+                report["drive_diagnostic"] = drive_failure_code(exc)
+                raise
+        else:
+            vault = LocalVault(local_root)
         try:
             img = fetch_bytes(PREVIEW, stage / "abell3128_nasa_preview.jpg",
                               budget, cap=10_000_000, magic=b"\xff\xd8\xff")
@@ -383,7 +413,7 @@ def main():
         parser.error("--local-root is required with --vault local")
     report = run(args.stage, args.vault, args.local_root)
     print(json.dumps({"status": report["status"], "product_transfer_bytes": report["product_transfer_bytes"],
-                      "errors": report["errors"]}, indent=2))
+                      "errors": report["errors"], "drive_diagnostic": report.get("drive_diagnostic")}, indent=2))
     return 0 if report["status"] == "PAIR_PRESERVED" else 2
 
 

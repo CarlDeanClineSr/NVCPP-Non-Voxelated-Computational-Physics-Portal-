@@ -54,3 +54,12 @@ def test_observed_archive_identifiers():
     uncal, cal = product(1, 410464677), product(2, 212475371)
     assert exact_pair([uncal, cal], DATASET, 622940048) == [uncal, cal]
     assert exact_pair([uncal, cal], DATASET, 622940047) == []
+
+
+def test_drive_failure_diagnostics():
+    from observatory.roman.collector import drive_failure_code
+    from pipelines.drive_preflight import DrivePreflightError
+    assert drive_failure_code(DrivePreflightError("NVCPP_GOOGLE_AUTH_B64 is not configured")) == "OAUTH_BUNDLE_MISSING"
+    assert drive_failure_code(DrivePreflightError("invalid_grant")) == "OAUTH_INVALID_GRANT"
+    assert drive_failure_code(DrivePreflightError("invalid_client")) == "OAUTH_INVALID_CLIENT"
+    assert drive_failure_code(RuntimeError("private diagnostic")) == "DRIVE_SETUP_FAILED"
