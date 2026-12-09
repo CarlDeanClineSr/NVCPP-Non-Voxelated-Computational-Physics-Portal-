@@ -1,0 +1,36 @@
+# Roman public-product collector — pilot
+
+This is a separate evidence acquisition path. Existing six-hour readiness, synthetic fixtures, L1 telemetry, frozen holdouts and Drive publisher are unchanged.
+
+## First run
+
+1. Merge the reviewed PR after required checks pass.
+2. In Actions, select **NVCPP Roman Product Collector (pilot)**, then **Run workflow** on main.
+3. Existing repository secrets NVCPP_GOOGLE_AUTH_B64 and NVCPP_DRIVE_PARENT_FOLDER_ID must pass the no-write preflight. Do not enter credentials in the workflow form or notebook.
+4. Look for the run's **roman-collector-index** artifact. PAIR_PRESERVED indicates one public L1/L2 pair and the NASA preview passed the stated byte and storage checks. INCOMPLETE means inspect the errors. GitHub failure retains the staged evidence in a temporary 7-day quarantine artifact where available.
+5. In the configured Drive parent, look for NVCPP_Roman_Collector_v1. The folder contains checksum-prefixed objects and dated manifest content. No sharing permissions are changed.
+
+## Boundaries
+
+- Roman WFI mission-specific MAST search, program 1061, G150, COM, detector datasets, October 26–27 UTC; first five returned rows only. At most one matching public _uncal.asdf / _cal.asdf pair from the same dataset, plus one NASA 1280-pixel release JPEG preview. No full-size mosaic download yet.
+- Product transfer limit 5 GB per execution (decimal); individual response cap, exact catalog byte counts and ASDF signature checked. Metadata API responses separately capped at 20 MB per response after retrieval. Dedicated vault limit 100 GB. A signature check is not full ASDF schema validation.
+- Preserve exact response bodies for the bounded archive search and product lists; store product bytes unchanged. SHA-256 content-addressed filenames distinguish changed versions. Drive storage checks file size and provider-returned MD5 plus the SHA-256 app property; not a fresh remote SHA-256 recomputation.
+- Same bytes under the same original filename are not stored twice. Repeated product downloads can occur: prompt products can be revised in place, so a metadata-only equality check is not proof of unchanged bytes. This pilot is not a rotating program-wide collector.
+- The daily schedule at 09:15 UTC (03:15 CST, 04:15 CDT) is disabled by default at the job level. After a successful manual trial and review, set repository Actions variable NVCPP_ROMAN_COLLECTOR_ENABLED to true to permit scheduled acquisition; remove or set false to disable. Runs remain serialized on GitHub. Do not run Colab and Actions against the same vault simultaneously.
+- Public index currently consists of this document and per-run manifest artifacts (90 days). No heavy science files are committed to Git, no private Drive links are published, no automatic commits or permission changes. A durable public index should be deliberately published after verified acquisitions.
+- Exact product access, schema and credential success are not assumed. The collector does not open the ASDF model or run calibration. If a query or storage action fails, inspect the error type and preserved responses before retrying.
+
+## Optional Colab pilot (instead of Actions)
+
+Mount Drive in Colab, clone the merged repository to /content/nvcpp, install astroquery==0.4.12 and requests in a clean runtime, then run from the repository:
+
+    python -m observatory.roman.collector --stage /content/roman_pilot_001 --vault local --local-root /content/drive/MyDrive/NVCPP_Roman_Collector_Colab
+
+Use a new stage path for each attempt; use the same dedicated local vault for content-addressed preservation. Keep the Colab pilot separate from the Actions vault.
+
+## Sources
+
+- NASA image, credit and observation record: https://science.nasa.gov/asset/roman/abell-3128/
+- MAST Roman archive APIs: https://outerspace.stsci.edu/spaces/Roman/pages/473858402/APIs
+- Official Astroquery tutorial: https://spacetelescope.github.io/mast_notebooks/notebooks/Roman/MAST_metadata_search/MAST_metadata_search.html
+- Commissioning data products: https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets
