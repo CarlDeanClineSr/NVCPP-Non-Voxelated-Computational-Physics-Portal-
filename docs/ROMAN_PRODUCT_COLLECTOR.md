@@ -29,6 +29,10 @@ Use the refresh token issued to that exact OAuth client, not the short-lived acc
 
 Colab confirmed program 1061 and COM return metadata, G150 returns no rows, and GRISM returns detector rows. WFI01 dataset r0106101001001001001_0001_wfi01_grism has public L1 and L2 products listed at 410464677 and 212475371 bytes, respectively, with calibration software 1.2.0 and CRDS roman_0104.pmap. These are metadata observations, not verified file downloads.
 
+## Drive folder troubleshooting
+
+The Roman collector strips leading and trailing whitespace from the configured parent folder ID before preflight and creation. The run summary records the normalized identifier length, character-shape check, whether whitespace was removed, and a short SHA-256 fingerprint (only for identifier-shaped values). It never prints the configured identifier or credentials. A folder-not-visible error after correct normalization still requires verification of the authorized Google account and destination. No fallback destination is selected automatically.
+
 ## Boundaries
 
 - Roman WFI mission-specific MAST search, program 1061, optical element GRISM (G150), first ten returned rows only; require detector identity and October 26–27 UTC locally, inspect at most five datasets. At most one matching public _uncal.asdf / _cal.asdf pair from the same dataset, plus one NASA 1280-pixel release JPEG preview. No full-size mosaic download yet.

@@ -236,6 +236,18 @@ def roman_drive_bundle(env):
     return encoded
 
 
+def drive_parent_details(raw):
+    """Report only identifier shape and a short digest, not the configured value."""
+    parent = raw.strip()
+    valid = bool(re.fullmatch(r"[A-Za-z0-9_-]+", parent))
+    return {
+        "length": len(parent),
+        "whitespace_removed": parent != raw,
+        "valid_id_shape": valid,
+        "sha256_prefix": hashlib.sha256(parent.encode("utf-8")).hexdigest()[:12] if valid else None,
+    }
+
+
 def drive_failure_code(exc):
     """Expose only fixed diagnostic labels, never credential material or provider error text."""
     from pipelines.drive_preflight import DrivePreflightError
@@ -265,7 +277,7 @@ class DriveVault:
         from pipelines.drive_preflight import preflight_drive_access
         from pipelines.drive_vault import drive_service, find_children, create_folder, FOLDER_MIME
         encoded = roman_drive_bundle(os.environ)
-        parent = os.environ.get("NVCPP_DRIVE_PARENT_FOLDER_ID", "")
+        parent = os.environ.get("NVCPP_DRIVE_PARENT_FOLDER_ID", "").strip()
         preflight_drive_access(encoded_credentials=encoded, parent_folder_id=parent)
         self.service, _ = drive_service(encoded)
         existing = find_children(self.service, parent, VAULT_NAME)
@@ -316,7 +328,7 @@ class DriveVault:
 
 def run(stage, vault_mode, local_root=None):
     stage.mkdir(parents=True, exist_ok=False)
-    report = {"collector_version": "1.0.3-pilot", "started_utc": utc(),
+    report = {"collector_version": "1.0.4-pilot", "started_utc": utc(),
               "query": QUERY, "mission": MISSION, "run_byte_limit": RUN_LIMIT,
               "vault_byte_limit": VAULT_LIMIT, "metadata_responses": [], "products": [],
               "errors": [], "storage": [], "status": "INCOMPLETE",
@@ -334,6 +346,7 @@ def run(stage, vault_mode, local_root=None):
             except importlib.metadata.PackageNotFoundError:
                 report["package_versions"][package] = None
         if vault_mode == "drive":
+            report["drive_parent"] = drive_parent_details(os.environ.get("NVCPP_DRIVE_PARENT_FOLDER_ID", ""))
             try:
                 vault = DriveVault()
             except Exception as exc:
@@ -432,7 +445,8 @@ def main():
         parser.error("--local-root is required with --vault local")
     report = run(args.stage, args.vault, args.local_root)
     print(json.dumps({"status": report["status"], "product_transfer_bytes": report["product_transfer_bytes"],
-                      "errors": report["errors"], "drive_diagnostic": report.get("drive_diagnostic")}, indent=2))
+                      "errors": report["errors"], "drive_diagnostic": report.get("drive_diagnostic"),
+                      "drive_parent": report.get("drive_parent")}, indent=2))
     return 0 if report["status"] == "PAIR_PRESERVED" else 2
 
 

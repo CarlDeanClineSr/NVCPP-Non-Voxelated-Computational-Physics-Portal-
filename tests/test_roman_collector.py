@@ -82,3 +82,31 @@ def test_roman_single_json_secret():
             roman_drive_bundle({"NVCPP_ROMAN_AUTH_JSON": invalid})
         assert drive_failure_code(error.value) == "OAUTH_BUNDLE_INVALID"
         assert str(error.value) == "Roman JSON credential bundle is invalid"
+
+
+def test_drive_parent_details():
+    import hashlib
+    from observatory.roman.collector import drive_parent_details
+    result = drive_parent_details("  dummy-folder_ID\n")
+    assert result == {"length": 15, "whitespace_removed": True, "valid_id_shape": True,
+                      "sha256_prefix": hashlib.sha256(b"dummy-folder_ID").hexdigest()[:12]}
+    assert drive_parent_details("dummy-folder_ID")["whitespace_removed"] is False
+    assert drive_parent_details("https://example.invalid/folder")["valid_id_shape"] is False
+    assert drive_parent_details("")["sha256_prefix"] is None
+
+
+def test_drive_vault_normalizes_parent_before_preflight(monkeypatch):
+    from observatory.roman.collector import DriveVault
+    from pipelines import drive_preflight
+    from pipelines.drive_preflight import DrivePreflightError
+    monkeypatch.setenv("NVCPP_DRIVE_PARENT_FOLDER_ID", " dummy-folder_ID\n")
+    monkeypatch.setenv("NVCPP_ROMAN_AUTH_JSON", "")
+    monkeypatch.setenv("NVCPP_GOOGLE_AUTH_B64", "dummy")
+    seen = []
+    def stop_before_network(*, encoded_credentials, parent_folder_id):
+        seen.append(parent_folder_id)
+        raise DrivePreflightError("test stop")
+    monkeypatch.setattr(drive_preflight, "preflight_drive_access", stop_before_network)
+    with pytest.raises(DrivePreflightError, match="test stop"):
+        DriveVault()
+    assert seen == ["dummy-folder_ID"]
