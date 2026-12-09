@@ -2,14 +2,14 @@ from pathlib import Path
 
 import pytest
 
-from observatory.roman.collector import Budget, LocalVault, exact_pair, safe_name
+from observatory.roman.collector import Budget, LocalVault, eligible_dataset, exact_pair, safe_name
 
-DATASET = "r0106101001001001001_0001_wfi01_g150"
+DATASET = "r0106101001001001001_0001_wfi01_grism"
 
 
 def product(level, size=100, access="PUBLIC"):
     name = DATASET + ("_uncal.asdf" if level == 1 else "_cal.asdf")
-    return dict(filename=name, access=access, dataset=DATASET, filters="G150",
+    return dict(filename=name, access=access, dataset=DATASET, filters="GRISM",
                 instrument_name="WFI", type="science", category=str(level),
                 size=size, uri=DATASET + "/" + name)
 
@@ -41,3 +41,16 @@ def test_local_vault_is_create_only(tmp_path: Path):
     source.write_bytes(b"#ASDF second version")
     assert vault.store(source) == "PRESERVED"
     assert len(list((tmp_path / "vault").iterdir())) == 2
+
+
+def test_observed_archive_identifiers():
+    row = dict(program=1061, optical_element="GRISM", instrument_name="WFI",
+               dataset_category="detector", exposure_start_time="2026-10-26T20:26:38.0670000",
+               fileSetName=DATASET)
+    assert eligible_dataset(row) == DATASET
+    assert eligible_dataset(dict(row, optical_element="G150")) is None
+    assert eligible_dataset(dict(row, dataset_category="skycell")) is None
+    assert eligible_dataset(dict(row, exposure_start_time="2026-11-01T00:00:00")) is None
+    uncal, cal = product(1, 410464677), product(2, 212475371)
+    assert exact_pair([uncal, cal], DATASET, 622940048) == [uncal, cal]
+    assert exact_pair([uncal, cal], DATASET, 622940047) == []

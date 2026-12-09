@@ -10,9 +10,13 @@ This is a separate evidence acquisition path. Existing six-hour readiness, synth
 4. Look for the run's **roman-collector-index** artifact. PAIR_PRESERVED indicates one public L1/L2 pair and the NASA preview passed the stated byte and storage checks. INCOMPLETE means inspect the errors. GitHub failure retains the staged evidence in a temporary 7-day quarantine artifact where available.
 5. In the configured Drive parent, look for NVCPP_Roman_Collector_v1. The folder contains checksum-prefixed objects and dated manifest content. No sharing permissions are changed.
 
+## December 9 archive diagnostic
+
+Colab confirmed program 1061 and COM return metadata, G150 returns no rows, and GRISM returns detector rows. WFI01 dataset r0106101001001001001_0001_wfi01_grism has public L1 and L2 products listed at 410464677 and 212475371 bytes, respectively, with calibration software 1.2.0 and CRDS roman_0104.pmap. These are metadata observations, not verified file downloads.
+
 ## Boundaries
 
-- Roman WFI mission-specific MAST search, program 1061, G150, COM, detector datasets, October 26–27 UTC; first five returned rows only. At most one matching public _uncal.asdf / _cal.asdf pair from the same dataset, plus one NASA 1280-pixel release JPEG preview. No full-size mosaic download yet.
+- Roman WFI mission-specific MAST search, program 1061, optical element GRISM (G150), first ten returned rows only; require detector identity and October 26–27 UTC locally, inspect at most five datasets. At most one matching public _uncal.asdf / _cal.asdf pair from the same dataset, plus one NASA 1280-pixel release JPEG preview. No full-size mosaic download yet.
 - Product transfer limit 5 GB per execution (decimal); individual response cap, exact catalog byte counts and ASDF signature checked. Metadata API responses separately capped at 20 MB per response after retrieval. Dedicated vault limit 100 GB. A signature check is not full ASDF schema validation.
 - Preserve exact response bodies for the bounded archive search and product lists; store product bytes unchanged. SHA-256 content-addressed filenames distinguish changed versions. Drive storage checks file size and provider-returned MD5 plus the SHA-256 app property; not a fresh remote SHA-256 recomputation.
 - Same bytes under the same original filename are not stored twice. Repeated product downloads can occur: prompt products can be revised in place, so a metadata-only equality check is not proof of unchanged bytes. This pilot is not a rotating program-wide collector.
