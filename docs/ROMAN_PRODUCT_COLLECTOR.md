@@ -1,6 +1,6 @@
 # Roman public-product collector — pilot
 
-This is a separate evidence acquisition path. Existing six-hour readiness, synthetic fixtures, L1 telemetry, frozen holdouts and Drive publisher are unchanged.
+This is a separate evidence acquisition path. The six-hour readiness schedule, synthetic fixtures, L1 telemetry, frozen holdouts and Drive publisher remain unchanged. Collector-only source and test edits no longer trigger a separate live readiness run on push.
 
 ## First run
 
@@ -27,7 +27,7 @@ Use the refresh token issued to that exact OAuth client, not the short-lived acc
 
 ## December 9 archive diagnostic
 
-Colab confirmed program 1061 and COM return metadata, G150 returns no rows, and GRISM returns detector rows. WFI01 dataset r0106101001001001001_0001_wfi01_grism has public L1 and L2 products listed at 410464677 and 212475371 bytes, respectively, with calibration software 1.2.0 and CRDS roman_0104.pmap. These are metadata observations, not verified file downloads.
+Colab confirmed program 1061 and COM return metadata, G150 returns no rows, and GRISM returns detector rows. WFI01 dataset r0106101001001001001_0001_wfi01_grism has public L1 and L2 products listed at 410464677 and 212475371 bytes, respectively, with calibration software 1.2.0 and CRDS roman_0104.pmap. Those initial results were metadata observations. The subsequent manual GitHub run #6 (48430316433) completed on December 9, 2026 at 23:26:58 UTC with PAIR_PRESERVED, eight offline tests passed, 623175593 product bytes transferred and no errors. The Drive manifest and both science files were independently checked through Drive metadata; SHA-256 and MD5 matched the earlier Colab acquisition. The ASDF arrays have not been opened or scientifically processed. The original run index remains at https://github.com/CarlDeanClineSr/NVCPP-Non-Voxelated-Computational-Physics-Portal-/actions/runs/48430316433.
 
 ## Drive folder troubleshooting
 
@@ -39,7 +39,7 @@ The Roman collector strips leading and trailing whitespace from the configured p
 - Product transfer limit 5 GB per execution (decimal); individual response cap, exact catalog byte counts and ASDF signature checked. Metadata API responses separately capped at 20 MB per response after retrieval. Dedicated vault limit 100 GB. A signature check is not full ASDF schema validation.
 - Preserve exact response bodies for the bounded archive search and product lists; store product bytes unchanged. SHA-256 content-addressed filenames distinguish changed versions. Drive storage checks file size and provider-returned MD5 plus the SHA-256 app property; not a fresh remote SHA-256 recomputation.
 - Same bytes under the same original filename are not stored twice. Repeated product downloads can occur: prompt products can be revised in place, so a metadata-only equality check is not proof of unchanged bytes. This pilot is not a rotating program-wide collector.
-- The daily schedule at 09:15 UTC (03:15 CST, 04:15 CDT) is disabled by default at the job level. After a successful manual trial and review, set repository Actions variable NVCPP_ROMAN_COLLECTOR_ENABLED to true to permit scheduled acquisition; remove or set false to disable. Runs remain serialized on GitHub. Do not run Colab and Actions against the same vault simultaneously.
+- The pilot is manual-dispatch only. A daily schedule will require a separate reviewed change after rotating selection and storage/transfer bounds are verified. The previous opt-in variable alone cannot enable a schedule. Runs remain serialized on GitHub. Do not run Colab and Actions against the same vault simultaneously.
 - Public index currently consists of this document and per-run manifest artifacts (90 days). No heavy science files are committed to Git, no private Drive links are published, no automatic commits or permission changes. A durable public index should be deliberately published after verified acquisitions.
 - Exact product access, schema and credential success are not assumed. The collector does not open the ASDF model or run calibration. If a query or storage action fails, inspect the error type and preserved responses before retrying. Drive initialization failures also record a fixed drive_diagnostic code (such as OAUTH_INVALID_GRANT); no credentials or raw provider error text are written. The standalone Drive preflight and hourly workflows still use NVCPP_GOOGLE_AUTH_B64; the Roman JSON option is isolated to the Roman workflow.
 

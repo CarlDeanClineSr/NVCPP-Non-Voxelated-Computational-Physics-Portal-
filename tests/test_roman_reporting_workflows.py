@@ -42,3 +42,16 @@ def test_runtime_maintenance_does_not_enable_hourly_or_holdout_automation():
     for text in (hourly, roman):
         assert "execute_frozen_holdout" not in text
         assert "ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION" not in text
+
+
+def test_roman_pilot_cleanup_keeps_collector_manual_and_readiness_separate():
+    collector = (ROOT / ".github/workflows/roman_product_collector.yml").read_text()
+    triggers = collector.split("\non:\n", 1)[1].split("\npermissions:\n", 1)[0]
+    assert "workflow_dispatch:" in triggers
+    assert "schedule:" not in triggers
+    assert "push:" not in triggers
+    assert "pull_request:" not in triggers
+    readiness = (ROOT / ".github/workflows/roman_prelaunch_readiness.yml").read_text()
+    assert readiness.index('"observatory/roman/**"') < readiness.index('"!observatory/roman/collector.py"')
+    assert readiness.index('"tests/test_roman_*.py"') < readiness.index('"!tests/test_roman_collector.py"')
+    assert 'cron: "37 */6 * * *"' in readiness

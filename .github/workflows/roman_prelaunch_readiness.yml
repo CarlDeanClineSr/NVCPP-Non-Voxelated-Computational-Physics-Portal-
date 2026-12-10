@@ -12,8 +12,10 @@ on:
       - main
     paths:
       - "observatory/roman/**"
+      - "!observatory/roman/collector.py"
       - "config/roman_prelaunch.v1.json"
       - "tests/test_roman_*.py"
+      - "!tests/test_roman_collector.py"
       - "docs/ROMAN_PRELAUNCH_READINESS.md"
       - ".github/workflows/roman_prelaunch_readiness.yml"
       - "requirements.txt"

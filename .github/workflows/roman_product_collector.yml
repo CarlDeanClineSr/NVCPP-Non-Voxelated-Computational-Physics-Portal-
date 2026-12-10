@@ -2,8 +2,6 @@ name: NVCPP Roman Product Collector (pilot)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 9 * * *'
 
 permissions:
   contents: read
@@ -14,7 +12,6 @@ concurrency:
 
 jobs:
   collect:
-    if: ${{ github.event_name == 'workflow_dispatch' || vars.NVCPP_ROMAN_COLLECTOR_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
