@@ -1,6 +1,6 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
-[Partial-motion test plan](PLAN_PARTIAL_MOTION.md) defines the next synthetic sweep. Only the schedule has been checked.
+[V2.5 partial-motion engineering pilot](RESULTS_MOTION_PILOT.md) covers 12 disposable fields and all eight confirmation rules. See the [frozen schedule and plan](PLAN_PARTIAL_MOTION.md).
 
 [V2.5 safeguard tests](RESULTS_V25.md) compare local support, component assignment and moving artifacts on fresh development fields.
 

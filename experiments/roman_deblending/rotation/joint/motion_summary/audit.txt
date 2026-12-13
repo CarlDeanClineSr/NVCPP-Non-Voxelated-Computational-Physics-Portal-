@@ -1,0 +1,45 @@
+8 workers
+regional center complete 3.96 s
+flat center complete 7.57 s
+flat mid complete 11.78 s
+flat edge complete 15.57 s
+flat corner complete 18.97 s
+regional mid complete 22.28 s
+regional edge complete 25.12 s
+regional corner complete 28.41 s
+steep center complete 31.67 s
+steep mid complete 34.78 s
+steep edge complete 38.04 s
+steep corner complete 42.31 s
+{'views': 47232, 'aliases': 576, 'retained': 6048, 'failed': 1, 'failed_starts': 27, 'decisions': 377856, 'failure_records': [('005_steep_mid', 'bright_narrow', 'fixed')]}
+total seconds 43.132
+4 workers
+regional center complete 5.24 s
+flat center complete 13.63 s
+flat mid complete 22.84 s
+flat edge complete 28.71 s
+flat corner complete 34.33 s
+regional mid complete 39.45 s
+regional edge complete 44.84 s
+regional corner complete 51.05 s
+steep center complete 57.29 s
+steep mid complete 63.07 s
+steep edge complete 68.53 s
+steep corner complete 74.07 s
+{'views': 47232, 'aliases': 576, 'retained': 6048, 'failed': 1, 'failed_starts': 27, 'decisions': 377856, 'failure_records': [('005_steep_mid', 'bright_narrow', 'fixed')]}
+total seconds 74.894
+Independent numerical audit
+{"calibration_sites": 2448, "calibration_stars": 216, "cases": 1152, "decisions": 377856, "motion_views": 43776, "proposed_views": 35968, "views": 47232}
+Checksums of manifests and joined tables
+dd87110ca79f3148d8c78477729ed911bc99d831d85eb6fc6aa731bc111eaf9a  motion8/SHA256SUMS
+43c35d4328eb1c2abb9d0893a968f1224560e623a7a39df0df37a470f1ad5e2d  motion8/views.csv
+dd87110ca79f3148d8c78477729ed911bc99d831d85eb6fc6aa731bc111eaf9a  motion4/SHA256SUMS
+43c35d4328eb1c2abb9d0893a968f1224560e623a7a39df0df37a470f1ad5e2d  motion4/views.csv
+Local tests
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 6.133s
+
+OK
+Reassembly from archives
+all files identical
