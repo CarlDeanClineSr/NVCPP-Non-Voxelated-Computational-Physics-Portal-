@@ -1,0 +1,43 @@
+[
+  {
+    "limit": 120,
+    "fixed_evaluations": 120,
+    "D_scores": {},
+    "artifactual_calls_by_rule": {
+      "base": 0,
+      "L": 0,
+      "S": 0,
+      "T": 0,
+      "LS": 0,
+      "LT": 0,
+      "ST": 0,
+      "LST": 0
+    },
+    "converged": false,
+    "fixed_BIC": 3489.4920412218294,
+    "proposed": false,
+    "template": "sky"
+  },
+  {
+    "limit": 480,
+    "fixed_evaluations": 242,
+    "D_scores": {
+      "single": 1522.1524491253829,
+      "fixed": 1631.9632008753513
+    },
+    "artifactual_calls_by_rule": {
+      "base": 35,
+      "L": 26,
+      "S": 35,
+      "T": 26,
+      "LS": 26,
+      "LT": 25,
+      "ST": 26,
+      "LST": 25
+    },
+    "converged": true,
+    "fixed_BIC": 3488.289242720035,
+    "proposed": true,
+    "template": "sky"
+  }
+]
