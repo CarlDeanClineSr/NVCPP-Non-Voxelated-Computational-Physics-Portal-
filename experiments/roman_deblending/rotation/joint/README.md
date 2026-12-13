@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[Why 12 synthetic controls passed the companion check](RESULTS_V24_CLOSE.md) examines Field 122, noise replays and three alternative explanations for the displaced image.
+
 [V2.4 fine detector displacement](RESULTS_V24_FINE.md) compares nine shifts on 252 fresh synthetic fields. See the [pre-run limits](PLAN_V24_FINE.md) and [previous full experiment](RESULTS_V24.md).
 
 **[Joint fitting V2](V2.md)** compares this V1 with separate component decisions and two repeat checks. [See the paired results](REPORT.md) and [rule comparison](RULES.md). The original V1 notes follow below.
