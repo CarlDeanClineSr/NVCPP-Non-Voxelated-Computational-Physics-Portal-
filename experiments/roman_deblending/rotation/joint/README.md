@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[V2.5 safeguard tests](RESULTS_V25.md) compare local support, component assignment and moving artifacts on fresh development fields.
+
 [Why 12 synthetic controls passed the companion check](RESULTS_V24_CLOSE.md) examines Field 122, noise replays and three alternative explanations for the displaced image.
 
 [V2.4 fine detector displacement](RESULTS_V24_FINE.md) compares nine shifts on 252 fresh synthetic fields. See the [pre-run limits](PLAN_V24_FINE.md) and [previous full experiment](RESULTS_V24.md).
