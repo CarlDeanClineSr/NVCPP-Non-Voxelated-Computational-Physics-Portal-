@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[Fields 16 and 18 under repeated noise](RESULTS_NOISE261.md) explains why testing both fixed-source assignments blocked false calls and genuine injections.
+
 [V2.6.1 identity stabilization](RESULTS_V261.md) tests both fixed-component assignments on two regression fields and 24 fresh synthetic fields.
 
 [V2.6 engineering pilot](RESULTS_V26_PILOT.md) compares blind search and optical uncertainty on 24 fresh synthetic fields. See the [frozen plan](PLAN_V26.md).
