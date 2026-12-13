@@ -1,0 +1,10 @@
+{
+  "fresh_fixed_trials": 3627,
+  "fresh_manifest": "01aec96df8a79f983c140ebf6a74ff686e48d0cf1618ca08bfe567cdff2a3688",
+  "fresh_primary": 1920,
+  "fresh_retry": 416,
+  "regression_fixed_trials": 234,
+  "regression_manifest": "157bb80fd0dceffcf19bd198c052f12bc6bed2d9b8b9326f5228b55258290c08",
+  "regression_primary": 256,
+  "regression_retry": 0
+}

@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[V2.6.1 identity stabilization](RESULTS_V261.md) tests both fixed-component assignments on two regression fields and 24 fresh synthetic fields.
+
 [V2.6 engineering pilot](RESULTS_V26_PILOT.md) compares blind search and optical uncertainty on 24 fresh synthetic fields. See the [frozen plan](PLAN_V26.md).
 
 [Why 15 companions never reached confirmation](RESULTS_PROPOSALS.md) examines proposal scores, calibration and a blind search that recovered a missed candidate in Field 042.
