@@ -10,7 +10,7 @@ def check(path,full=False):
               '28a5994f89caaa830bb7ea723c9c686822af1ca6bdd57085a65e191bf1f61f1a')[full]
     if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
         raise ValueError('changed schedule')
-    data=list(csv.DictReader(path.open()))
+    with path.open() as stream:data=list(csv.DictReader(stream))
     sites=list(product(['center','mid','edge','corner'],['flat','regional','steep']))
     if Counter((x['site'],x['regime']) for x in data)!=Counter(dict.fromkeys(sites,328 if full else 2)):
         raise ValueError('site imbalance')
