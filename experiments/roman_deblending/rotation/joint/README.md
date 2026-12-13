@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[Partial-motion test plan](PLAN_PARTIAL_MOTION.md) defines the next synthetic sweep. Only the schedule has been checked.
+
 [V2.5 safeguard tests](RESULTS_V25.md) compare local support, component assignment and moving artifacts on fresh development fields.
 
 [Why 12 synthetic controls passed the companion check](RESULTS_V24_CLOSE.md) examines Field 122, noise replays and three alternative explanations for the displaced image.
