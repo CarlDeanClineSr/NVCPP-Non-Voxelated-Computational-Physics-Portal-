@@ -1,0 +1,5 @@
+file,stage,case,model,primary_ok,primary_n,primary_bic,retry_ok,retry_n,retry_bic
+178_flat_corner.fit,ABC,partial_roll,fixed,True,120,2143.7506816934397,True,120,2143.7506816934397
+202_steep_corner.fit,ABC,faint_wide,fixed,False,120,2108.023086068507,True,330,2107.613907495384
+202_steep_corner.fit,ABC,independent,fixed,False,120,2139.5351705273897,True,289,2139.309101958584
+202_steep_corner.fit,ABC,jitter,fixed,False,120,2109.240444006983,True,256,2109.0147867019227

@@ -1,0 +1,21 @@
+{
+  "aliases": 5184,
+  "calibration_sites": 33696,
+  "calibration_stars": 3888,
+  "cases": 10368,
+  "chunks": 2592,
+  "decisions": 3400704,
+  "expected_blank_scores": 281728,
+  "expected_nan_scores": 211296,
+  "failed": 3,
+  "failed_starts": 312,
+  "manifest_files": 8427,
+  "manifest_sha256": "fb08ded74e03b766156feb0c7a1476bcdaa56cd6383a728ca684c49b47364960",
+  "missing_views": 0,
+  "motion_views": 393984,
+  "proposed_views": 354656,
+  "retained": 57024,
+  "unexpected_nonfinite_scores": 0,
+  "unproposed_views": 70432,
+  "views": 425088
+}

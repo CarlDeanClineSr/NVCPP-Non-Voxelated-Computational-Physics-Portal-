@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[Full V2.5 partial-motion results](RESULTS_MOTION_FULL.md) compare 425,088 synthetic views across four positions and three optical regimes. The track check reduced false confirmations, but primary recovery fell short. [Failure replay](FAILURE_REPLAY_V25.md) and [reproduction steps](full_summary/REPRODUCE.md) are included.
+
 [V2.5 partial-motion engineering pilot](RESULTS_MOTION_PILOT.md) covers 12 disposable fields and all eight confirmation rules. See the [frozen schedule and plan](PLAN_PARTIAL_MOTION.md).
 
 [V2.5 safeguard tests](RESULTS_V25.md) compare local support, component assignment and moving artifacts on fresh development fields.

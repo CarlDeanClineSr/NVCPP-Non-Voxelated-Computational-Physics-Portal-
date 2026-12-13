@@ -1,0 +1,5 @@
+site,regime,rule,kind,scope,gate,highest_consecutive,first_fail,reversals,stage
+corner,steep,ST,jitter,W,false_only,0.375,0.5,,primary
+corner,steep,T,jitter,W,false_only,0.375,0.5,,primary
+corner,steep,ST,jitter,W,false_only,0.25,0.375,,secondary
+corner,steep,T,jitter,W,false_only,0.25,0.375,,secondary

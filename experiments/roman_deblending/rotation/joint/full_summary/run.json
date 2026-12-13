@@ -1,0 +1,24 @@
+{
+  "mode": "development",
+  "schedule": "06ee6d29082b4b01c9eef47275939b7549e00b77f54a373aa57c64a7ebb1c31f",
+  "source": {
+    "motion_runner": "9b453459e06ae757bec97695f7e11cb6b0894fcd3f71ae2dcf2fff75b92f9cb9",
+    "plan_motion": "6c3dfafc0ab1c081a6403446316344605d7bb0e88105878b3aa6423923ed2b80",
+    "joint_v25": "9d9adce6ecb04a61d6776f4fac09ea13882eae6af8e3f9e330442c38b179ad23",
+    "joint_v24": "b082e174dd28fa5bc68af41de651514798006701fa81a9a8e65c272643d7bdda",
+    "calibration_v24": "ba17dc109808c8bb503d4b99e4519da9a14bd807b5ec4390f971a1aea35b370b",
+    "displacement_v24": "0ed9f3bc3fb4535f916421291ac80865cd6ab1ed8db92619535b8d42d69c8472",
+    "joint_v23": "b040cb73713a84c276e05f39d7d622fe95f60139ea68226909be3af8a1561a8d",
+    "joint_v22": "1056a4ff749245b721fbe216cfb66380d7053af5052a4378c4f37218d477d7e2",
+    "joint_v21": "a1ba783cb5e32ff468f09864b882bce93d7e30113281f82dbafde01e2e17bbf7",
+    "joint_v2": "39508d27973f61facc926f29ad435aebe1cbc075823a8137097fc80ea4b3580f",
+    "joint_fit": "ab3d5eae8599630e76b6afa4e93583cc3c5c05a091ad77bb29bd30d495e70e47",
+    "fine_v24": "aa80407d04ddd72a9227181ec50270ebc55270e412b71ba489d987b8d32724a9",
+    "compare_close": "b4848d265cb74ce1bcfba4c5119a5f8f7e8bb37454476cfdb8b5966fc6d3a21d",
+    "compare_v2": "3e0cc70fd676d5548ae5bad40d68e981e57f377a70106f7322afcca0571e4d35",
+    "../rotation": "cc4d8a5e2c5e9cb2fe7db41e229ecabb093ebc3881fafcfe15a62cc3c4df1af7"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

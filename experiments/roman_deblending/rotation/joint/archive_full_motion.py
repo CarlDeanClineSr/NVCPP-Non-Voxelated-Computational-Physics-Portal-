@@ -24,6 +24,7 @@ def check(root):
 
 
 def pack(path, root, files):
+    path = Path(path)
     names = set()
     with ZipFile(path,'x',compression=ZIP_DEFLATED,compresslevel=6) as z:
         for file in sorted(files):
