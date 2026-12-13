@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[Why 15 companions never reached confirmation](RESULTS_PROPOSALS.md) examines proposal scores, calibration and a blind search that recovered a missed candidate in Field 042.
+
 [Full V2.5 partial-motion results](RESULTS_MOTION_FULL.md) compare 425,088 synthetic views across four positions and three optical regimes. The track check reduced false confirmations, but primary recovery fell short. [Failure replay](FAILURE_REPLAY_V25.md) and [reproduction steps](full_summary/REPRODUCE.md) are included.
 
 [V2.5 partial-motion engineering pilot](RESULTS_MOTION_PILOT.md) covers 12 disposable fields and all eight confirmation rules. See the [frozen schedule and plan](PLAN_PARTIAL_MOTION.md).
