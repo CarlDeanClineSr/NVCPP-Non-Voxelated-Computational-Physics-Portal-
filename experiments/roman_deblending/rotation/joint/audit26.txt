@@ -1,0 +1,10 @@
+{'120_rows': 1920, 'retained': 1517, 'failed': 0, 'trial_failures': 9, 'ab_failed_starts': 0, '480_rows': 928} 120 files
+V25 proposals [(True, [0, 2, 3, 4, 5, 8, 9, 10, 19, 20]), (False, [15, 16, 21])]
+base 75 59 | L 75 48 | S 75 59 | T 75 47 | LS 75 48 | LT 75 45 | ST 75 47 | LST 75 45 | 
+A proposals [(True, [0, 2, 3, 4, 5, 8, 9, 10, 19, 20]), (False, [15, 16, 21])]
+base 76 63 | L 76 50 | S 75 59 | T 76 50 | LS 75 48 | LT 76 47 | ST 75 47 | LST 75 45 | 
+B proposals [(True, [0, 2, 3, 4, 5, 8, 9, 10, 19, 20]), (False, [15, 16, 21])]
+base 75 59 | L 75 48 | S 75 59 | T 75 47 | LS 75 48 | LT 75 45 | ST 75 47 | LST 75 45 | 
+C proposals [(True, [0, 2, 3, 4, 5, 8, 9, 10, 19, 20]), (False, [15, 16, 21])]
+base 76 63 | L 76 50 | S 75 59 | T 76 50 | LS 75 48 | LT 76 47 | ST 75 47 | LST 75 45 | 
+changed on retry 0

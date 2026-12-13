@@ -1,5 +1,7 @@
 # Can a joint fit recover a faint neighbour without inventing one?
 
+[V2.6 engineering pilot](RESULTS_V26_PILOT.md) compares blind search and optical uncertainty on 24 fresh synthetic fields. See the [frozen plan](PLAN_V26.md).
+
 [Why 15 companions never reached confirmation](RESULTS_PROPOSALS.md) examines proposal scores, calibration and a blind search that recovered a missed candidate in Field 042.
 
 [Full V2.5 partial-motion results](RESULTS_MOTION_FULL.md) compare 425,088 synthetic views across four positions and three optical regimes. The track check reduced false confirmations, but primary recovery fell short. [Failure replay](FAILURE_REPLAY_V25.md) and [reproduction steps](full_summary/REPRODUCE.md) are included.
