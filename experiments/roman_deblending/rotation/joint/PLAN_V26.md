@@ -1,0 +1,9 @@
+# V2.6 proposal engineering pilot
+
+Freeze before fitting. Use only [24 disposable seeds](pilot_v26.csv), 150279000–150279023. Six sky, six mixed, six control and six steep-gradient stress fields (three positive and three control). Two fields per site and regime combination. All eight directions at 4 px, seven fractions for the five moving families. Six moving IDs, three reference controls and fifteen positives give 480 E views and 15,360 rule decisions. Repeated views share fits. No full run or independent study.
+
+Compare V2.5, A (search), B (optical uncertainty), C (both). Use the original A+B initialization plus the 12 previously tested offsets at radii 3 and 6 px every 60 degrees. Fit all hypotheses fairly. Keep the best converged BIC per model and optical node. Never choose a profile by companion acceptance.
+
+Use measured triangular Moffat parameters and beta with the propagated bilinear calibration covariance. Center weight 1/5, each of eight symmetric covariance eigenvector offsets weight 1/10 at sqrt(5) standard deviations. Require physically valid points. Use −2 log of weighted mean exp(−BIC/2) by hypothesis, a quadrature approximation, with original decision gates. Freeze central-profile fitted parameters for D/E and use the corresponding measured E optics. Keep all eight V2.5 rules unchanged. No D/E feedback.
+
+Use 120 evaluations then one diagnostic 480 retry on any unproposed arm, retained failure, exhausted retained budget or invalid score. Reuse converged unexhausted AB. Preserve primary and secondary separately. Fail closed on corrupt evidence. Require complete records, retained failure rate below 0.5%, identical clean repeats and no safeguard-created calls. No performance promotion from pilot. The optional 216-ID development grid reuses V2.5 geometry with distinct seeds 150270000–150270215. Generate and preflight only. Freeze inferential margins separately before any larger study.
