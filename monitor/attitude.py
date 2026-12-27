@@ -1,4 +1,4 @@
-"""Bounded Roman attitude telemetry sampling from the public MAST EDP archive.
+"""Bounded JWST and Roman attitude telemetry sampling from public MAST archives.
 
 No absolute boresight or roll is inferred: the frame and axis conventions are
 not yet validated. Quaternion rotation magnitudes are sign-invariant.
@@ -63,8 +63,10 @@ def jwst_series(raw,start,end):
         raise ValueError("unexpected JWST engineering CSV header")
     return bounded_series(list(reader),start,end,"theTime","euvalue")
 
-def sample_attitude(cap,mission,start,label):
-    end=start+timedelta(seconds=DURATION_S)
+def sample_attitude(cap,mission,start,label,duration_s=DURATION_S):
+    if mission not in ("Roman","JWST"):raise ValueError("unsupported attitude mission")
+    if not 1<=duration_s<=2700:raise ValueError("attitude request must be between 1 and 2700 seconds")
+    end=start+timedelta(seconds=duration_s)
     components=COMPONENTS if mission=="Roman" else JWST_COMPONENTS
     endpoint=EDP if mission=="Roman" else JWST_EDB
     source="MAST EDP" if mission=="Roman" else "MAST JWST engineering archive"
