@@ -2,6 +2,10 @@
 """NVCPP public schedule and ephemeris monitor. Standard library only."""
 from __future__ import annotations
 import argparse, csv, hashlib, json, math, re, urllib.parse, urllib.request
+if __package__:
+    from .attitude import collect_attitude
+else:
+    from attitude import collect_attitude
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -177,11 +181,51 @@ def alerts_for(rows,previous,lo,hi):
                 alerts.append({"type":"nearby planned targets","severity":"review","detail":f'{x["target"]} / {y["target"]}: {angular(x,y):.2f}° center separation, {(end-start).total_seconds()/60:.1f} min timing overlap. Not a shared footprint or executed observation.'})
     return alerts
 
+def schedule_comparison(previous,current):
+    """Only compare the shared time window and successfully collected source scopes."""
+    if not previous:return {"status":"baseline_only"}
+    try:
+        begin=max(parse_time(previous["window_start"]),parse_time(current["window_start"]))
+        end=min(parse_time(previous["window_end"]),parse_time(current["window_end"]))
+    except (KeyError,TypeError,ValueError):return {"status":"unavailable","detail":"Missing comparable window bounds"}
+    if end<=begin:return {"status":"unavailable","detail":"No shared time window"}
+    def scopes(doc):
+        out=set()
+        for x in doc.get("source_status",[]):
+            if x.get("source")=="NASA ACROSS" and x.get("mission")=="JWST" and x.get("status")=="ok":
+                out.add(("JWST","NASA ACROSS",""))
+            if x.get("source")=="STScI segment status" and x.get("mission")=="Roman" and x.get("status") in ("ok","partial"):
+                pid=urllib.parse.parse_qs(urllib.parse.urlparse(x.get("url","")).query).get("program",[])
+                if pid:out.add(("Roman","STScI segment status",pid[0]))
+        return out
+    shared=scopes(previous)&scopes(current)
+    def index(doc):
+        result={};duplicates=set()
+        for r in doc.get("observations",[]):
+            scope=(r["mission"],r["source"],str(r.get("program_id","")) if r["mission"]=="Roman" else "")
+            a,b=parse_time(r.get("start")),parse_time(r.get("end"))
+            if scope not in shared or not a or not b or not (a<end and b>begin):continue
+            key=(scope,r["id"])
+            if key in result:duplicates.add(key)
+            result[key]=r
+        return result,duplicates
+    old,dupa=index(previous);new,dupb=index(current); ambiguous=dupa|dupb
+    for k in ambiguous:old.pop(k,None);new.pop(k,None)
+    added=sorted(new.keys()-old.keys());missing=sorted(old.keys()-new.keys())
+    common=old.keys()&new.keys()
+    fields=("start","end","target","status","instrument","ra_deg","dec_deg")
+    modified=[k for k in sorted(common) if any(old[k].get(f)!=new[k].get(f) for f in fields)]
+    def short(r):return {k:r.get(k) for k in ("mission","id","source","program_id","target","start","end","status")}
+    return {"status":"comparable" if shared else "unavailable","previous_capture":previous.get("captured_at"),"common_start":iso(begin),"common_end":iso(end),"shared_scopes":[list(x) for x in sorted(shared)],"unchanged":len(common)-len(modified),"modified":len(modified),"newly_returned":[short(new[k]) for k in added],"not_returned":[short(old[k]) for k in missing],"ambiguous_duplicate_keys":len(ambiguous),"detail":"Only the overlapping reporting window and successful matching source scopes are compared. Newly returned or missing records are archive/report differences, not verified additions/cancellations or maneuvers."}
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,default=Path(__file__).parent);p.add_argument("--roman-program",action="append",default=[]);p.add_argument("--days",type=int,default=7,choices=range(1,15));args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,default=Path(__file__).parent);p.add_argument("--roman-program",action="append",default=[]);p.add_argument("--days",type=int,default=7,choices=range(1,15));p.add_argument("--attitude",action="store_true",help="Opt in to bounded archived JWST/Roman quaternion sampling (default lag: 3h)");p.add_argument("--attitude-at",action="append",default=[],help="Explicit UTC window start; implies --attitude; maximum two 10-second windows");args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     now=datetime.now(timezone.utc);lo=max(BASELINE,now-timedelta(hours=24));hi=now+timedelta(days=args.days)
     if hi<=BASELINE:raise SystemExit("Monitor baseline is 2026-12-26 UTC")
+    starts=[parse_time(t) for t in args.attitude_at]
+    if len(starts)>2 or any(t is None or t<BASELINE or t>=now or t.microsecond for t in starts):p.error("attitude windows: at most two whole-second UTC start times from the baseline to now")
+    if args.attitude and not starts:starts=[(now-timedelta(hours=3)).replace(microsecond=0)]
     prev_path=args.out/"snapshot.json"
     try: previous=json.loads(prev_path.read_text())
     except (OSError,ValueError):previous=None
@@ -210,8 +254,18 @@ def main():
             status.append({"mission":"Roman","source":"STScI segment status","url":url,"status":"partial","detail":f"Program {program} only: {len(result)} time-tagged segment records; not full mission coverage."})
         except Exception as exc:status.append({"mission":"Roman","source":"STScI segment status","url":url,"status":"error","detail":f"Program {program}: {exc}"})
     g=geometry(cap,now,status)
+    att={"status":"not_collected","detail":"Scheduled target is not measured orientation or roll. Use --attitude to sample archived quaternion data."}
+    if starts:
+        att=collect_attitude(cap,starts,now)
+        for mission in ("Roman","JWST"):
+            windows=att[mission.lower()];valid=[w for w in windows if w["status"]=="available"]
+            status.append({"mission":mission,"source":"MAST archived attitude","url":windows[0]["url"],"status":"ok" if len(valid)==len(windows) else "partial" if valid else "error","detail":f"{len(valid)}/{len(windows)} windows returned exact-time near-unit quaternions; {sum(w.get('sample_count',0) for w in valid)} samples. Frame/boresight unresolved."})
     rows.sort(key=lambda r:(r["start"],r["mission"],r["id"]))
-    data={"schema_version":1,"captured_at":iso(now),"baseline":"2026-12-26","window_start":iso(lo),"window_end":iso(hi),"source_status":status,"observations":rows,"geometry":g,"alerts":alerts_for(rows,previous,lo,hi),"capture_records":cap.records,"attitude":{"status":"not_collected","detail":"Scheduled target is not measured orientation or roll. Engineering telemetry integration pending."}}
+    data={"schema_version":1,"captured_at":iso(now),"baseline":"2026-12-26","window_start":iso(lo),"window_end":iso(hi),"source_status":status,"observations":rows,"geometry":g,"alerts":alerts_for(rows,previous,lo,hi),"capture_records":cap.records,"attitude":att}
+    data["schedule_comparison"]=schedule_comparison(previous,data)
+    for key,label in (("newly_returned","newly returned schedule record"),("not_returned","schedule record not returned")):
+        for r in data["schedule_comparison"].get(key,[]):
+            data["alerts"].append({"type":label,"severity":"review","detail":f'{r["mission"]} {r["id"]} {r["target"]} within the shared reporting window; not a verified observation or cancellation.'})
     out=json.dumps(data,indent=2,allow_nan=False)+"\n"
     (folder/"snapshot.json").write_text(out)
     tmp=args.out/"snapshot.tmp";tmp.write_text(out);tmp.replace(prev_path)
@@ -219,3 +273,4 @@ def main():
     print(f"Raw source evidence: {folder}; {len(cap.records)} acquisition records")
     print(json.dumps(status,indent=2))
 if __name__=="__main__":main()
+

@@ -30,11 +30,13 @@ def main():
     p.add_argument("--interval",type=int,default=900,help="Collector interval in seconds (minimum 300)")
     p.add_argument("--no-collect",action="store_true",help="Serve saved snapshot without network requests")
     p.add_argument("--roman-program",action="append",default=[])
+    p.add_argument("--attitude",action="store_true",help="Also collect a small archived attitude window from each mission")
     a=p.parse_args()
     if a.interval<300:p.error("minimum poll interval: 300 s")
     stop=threading.Event()
     def refresh():
         cmd=[sys.executable,str(ROOT/"collect.py")]
+        if a.attitude:cmd.append("--attitude")
         for program in a.roman_program:cmd.extend(["--roman-program",program])
         while not stop.is_set():
             try:
@@ -49,3 +51,4 @@ def main():
     except KeyboardInterrupt:pass
     finally:stop.set();server.server_close()
 if __name__=="__main__":main()
+

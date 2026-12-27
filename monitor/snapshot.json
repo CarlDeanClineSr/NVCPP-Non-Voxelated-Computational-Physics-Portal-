@@ -1,183 +1,68 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-12-26T15:17:23.134106Z",
+  "captured_at": "2026-12-27T16:46:20.737397Z",
   "baseline": "2026-12-26",
-  "window_start": "2026-12-26T00:00:00Z",
-  "window_end": "2027-01-02T15:17:23.134106Z",
+  "window_start": "2026-12-26T16:46:20.737397Z",
+  "window_end": "2027-01-03T16:46:20.737397Z",
   "source_status": [
     {
       "mission": "JWST",
       "source": "NASA ACROSS",
-      "url": "https://science.data.nasa.gov/across/api/v1/schedule?observatory_names=JWST&date_range_begin=2026-12-26T00%3A00%3A00Z&date_range_end=2027-01-02T15%3A17%3A23.134106Z&include_observations=true&page_limit=100",
+      "url": "https://science.data.nasa.gov/across/api/v1/schedule?observatory_names=JWST&date_range_begin=2026-12-26T16%3A46%3A20.737397Z&date_range_end=2027-01-03T16%3A46%3A20.737397Z&include_observations=true&page_limit=100",
       "status": "ok",
-      "detail": "62 time-tagged records from newest returned schedule versions; actual execution unverified."
+      "detail": "64 time-tagged records from newest returned schedule versions; actual execution unverified."
     },
     {
       "mission": "Roman",
       "source": "STScI segment status",
       "url": "https://www.stsci.edu/roman-program-info/segments/?program=1400",
       "status": "partial",
-      "detail": "Program 1400 only: 15 time-tagged segment records; not full mission coverage."
+      "detail": "Program 1400 only: 13 time-tagged segment records; not full mission coverage."
     },
     {
       "mission": "Sun",
       "source": "JPL Horizons",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "status": "ok",
       "detail": "Target body name: Sun (10)                        {source: DE441}; calculated ephemeris, not live telemetry"
     },
     {
       "mission": "L2",
       "source": "JPL Horizons",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2732%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2732%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "status": "ok",
       "detail": "Target body name: SEMB-L2 (32)                    {source: Sun-EMB_L2}; calculated ephemeris, not live telemetry"
     },
     {
       "mission": "JWST",
       "source": "JPL Horizons",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-170%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-170%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "status": "ok",
       "detail": "Target body name: James Webb Space Telescope (spacecraft) (-170) {source: JWST_merged}; calculated ephemeris, not live telemetry"
     },
     {
       "mission": "Roman",
       "source": "JPL Horizons",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-211%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-211%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "status": "ok",
       "detail": "Target body name: Roman Space Telescope (spacecraft) (-211) {source: RST_merged}; calculated ephemeris, not live telemetry"
+    },
+    {
+      "mission": "Roman",
+      "source": "MAST archived attitude",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data",
+      "status": "ok",
+      "detail": "2/2 windows returned exact-time near-unit quaternions; 80 samples. Frame/boresight unresolved."
+    },
+    {
+      "mission": "JWST",
+      "source": "MAST archived attitude",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file",
+      "status": "ok",
+      "detail": "2/2 windows returned exact-time near-unit quaternions; 78 samples. Frame/boresight unresolved."
     }
   ],
   "observations": [
-    {
-      "mission": "Roman",
-      "id": "1400.1.72.1",
-      "target": "XMM-LSS",
-      "instrument": "WFI_IMAGING",
-      "start": "2026-12-25T06:55:28Z",
-      "end": "2026-12-26T01:29:09Z",
-      "ra_deg": 35.7083333333,
-      "dec_deg": -4.75,
-      "coordinate_kind": "nominal survey field center, not attitude",
-      "coordinate_source": "https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-wide-area-survey",
-      "status": "scheduled",
-      "source": "STScI segment status",
-      "url": "https://www.stsci.edu/roman-program-info/segments/?program=1400",
-      "program_id": "1400",
-      "timing_kind": "segment report; not exposure telemetry"
-    },
-    {
-      "mission": "Roman",
-      "id": "1400.1.73.1",
-      "target": "XMM-LSS",
-      "instrument": "WFI_IMAGING",
-      "start": "2026-12-25T11:55:48Z",
-      "end": "2026-12-26T06:22:24Z",
-      "ra_deg": 35.7083333333,
-      "dec_deg": -4.75,
-      "coordinate_kind": "nominal survey field center, not attitude",
-      "coordinate_source": "https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-wide-area-survey",
-      "status": "executed",
-      "source": "STScI segment status",
-      "url": "https://www.stsci.edu/roman-program-info/segments/?program=1400",
-      "program_id": "1400",
-      "timing_kind": "segment report; not exposure telemetry"
-    },
-    {
-      "mission": "JWST",
-      "id": "10786:6:1",
-      "target": "HAT-P-32",
-      "instrument": "Near-Infrared Spectrograph",
-      "start": "2026-12-25T16:50:03Z",
-      "end": "2026-12-26T02:45:47Z",
-      "ra_deg": 31.04282,
-      "dec_deg": 46.68784,
-      "coordinate_kind": "published schedule pointing coordinate; not attitude",
-      "status": "planned",
-      "source": "NASA ACROSS",
-      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "program_id": "10786",
-      "schedule_id": "9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "source_version": "2026-12-21T22:33:09.480905",
-      "fidelity": "low",
-      "timing_kind": "published schedule"
-    },
-    {
-      "mission": "JWST",
-      "id": "9976:8:1",
-      "target": "Ganymede_sky",
-      "instrument": "Near-Infrared Spectrograph",
-      "start": "2026-12-26T03:41:24Z",
-      "end": "2026-12-26T04:30:15Z",
-      "ra_deg": null,
-      "dec_deg": null,
-      "coordinate_kind": "unavailable/possible placeholder",
-      "status": "planned",
-      "source": "NASA ACROSS",
-      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "program_id": "9976",
-      "schedule_id": "9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "source_version": "2026-12-21T22:33:09.480905",
-      "fidelity": "low",
-      "timing_kind": "published schedule"
-    },
-    {
-      "mission": "JWST",
-      "id": "9976:7:1",
-      "target": "Ganymede",
-      "instrument": "Near-Infrared Spectrograph",
-      "start": "2026-12-26T04:48:26Z",
-      "end": "2026-12-26T05:37:17Z",
-      "ra_deg": null,
-      "dec_deg": null,
-      "coordinate_kind": "unavailable/possible placeholder",
-      "status": "planned",
-      "source": "NASA ACROSS",
-      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "program_id": "9976",
-      "schedule_id": "9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "source_version": "2026-12-21T22:33:09.480905",
-      "fidelity": "low",
-      "timing_kind": "published schedule"
-    },
-    {
-      "mission": "JWST",
-      "id": "10128:6:1",
-      "target": "Ganymede",
-      "instrument": "Near-Infrared Spectrograph",
-      "start": "2026-12-26T05:50:49Z",
-      "end": "2026-12-26T06:54:11Z",
-      "ra_deg": null,
-      "dec_deg": null,
-      "coordinate_kind": "unavailable/possible placeholder",
-      "status": "planned",
-      "source": "NASA ACROSS",
-      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "program_id": "10128",
-      "schedule_id": "9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "source_version": "2026-12-21T22:33:09.480905",
-      "fidelity": "low",
-      "timing_kind": "published schedule"
-    },
-    {
-      "mission": "JWST",
-      "id": "10406:10:1",
-      "target": "J052433.04-514430.1",
-      "instrument": "Near-Infrared Spectrograph",
-      "start": "2026-12-26T07:40:19Z",
-      "end": "2026-12-26T12:00:57Z",
-      "ra_deg": 81.13767,
-      "dec_deg": -51.74169,
-      "coordinate_kind": "published schedule pointing coordinate; not attitude",
-      "status": "planned",
-      "source": "NASA ACROSS",
-      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "program_id": "10406",
-      "schedule_id": "9bf0cd19-d46b-4f0e-9d02-4faa1f173838",
-      "source_version": "2026-12-21T22:33:09.480905",
-      "fidelity": "low",
-      "timing_kind": "published schedule"
-    },
     {
       "mission": "JWST",
       "id": "9969:3:1",
@@ -1481,126 +1366,259 @@
       "source_version": "2026-12-23T22:33:12.387111",
       "fidelity": "low",
       "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "11867:5:1",
+      "target": "GRB100905A",
+      "instrument": "Near-Infrared Camera",
+      "start": "2027-01-02T18:47:09Z",
+      "end": "2027-01-02T20:24:46Z",
+      "ra_deg": 31.55017,
+      "dec_deg": 14.92939,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "11867",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "10047:2:1",
+      "target": "TOI-6109",
+      "instrument": "Near-Infrared Imager and Slitless Spectrograph",
+      "start": "2027-01-02T22:00:07Z",
+      "end": "2027-01-03T05:17:22Z",
+      "ra_deg": 50.13176,
+      "dec_deg": 42.60708,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "10047",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "10350:16:1",
+      "target": "NGC-2090",
+      "instrument": "Mid-Infrared Instrument",
+      "start": "2027-01-03T06:06:35Z",
+      "end": "2027-01-03T07:28:34Z",
+      "ra_deg": 86.75787,
+      "dec_deg": -34.2506,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "10350",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "10350:5:1",
+      "target": "NGC-2090",
+      "instrument": "Mid-Infrared Instrument",
+      "start": "2027-01-03T07:48:15Z",
+      "end": "2027-01-03T09:03:01Z",
+      "ra_deg": 86.75787,
+      "dec_deg": -34.2506,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "10350",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "12576:10:1",
+      "target": "SN-R4",
+      "instrument": "Near-Infrared Spectrograph",
+      "start": "2027-01-03T09:39:02Z",
+      "end": "2027-01-03T10:44:52Z",
+      "ra_deg": 24.509,
+      "dec_deg": -21.92289,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "12576",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "16602:2:1",
+      "target": "AT2026abck",
+      "instrument": "Near-Infrared Camera",
+      "start": "2027-01-03T11:36:07Z",
+      "end": "2027-01-03T14:11:14Z",
+      "ra_deg": 268.45721,
+      "dec_deg": 65.23363,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "16602",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
+    },
+    {
+      "mission": "JWST",
+      "id": "7041:91:1",
+      "target": "J1200+1343",
+      "instrument": "Mid-Infrared Instrument",
+      "start": "2027-01-03T14:51:30Z",
+      "end": "2027-01-03T16:36:00Z",
+      "ra_deg": 180.13925,
+      "dec_deg": 13.71888,
+      "coordinate_kind": "published schedule pointing coordinate; not attitude",
+      "status": "planned",
+      "source": "NASA ACROSS",
+      "url": "https://science.data.nasa.gov/across/app/observations?schedule_ids=7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "program_id": "7041",
+      "schedule_id": "7a9aaa34-a2a5-4915-9377-4050c45e2db5",
+      "source_version": "2026-12-23T22:33:12.387111",
+      "fidelity": "low",
+      "timing_kind": "published schedule"
     }
   ],
   "geometry": {
     "mode": "horizons",
-    "as_of": "2026-12-26T15:17:00Z",
+    "as_of": "2026-12-27T16:46:00Z",
     "positions": {
       "Sun": [
-        -147125041.091,
-        -0.0,
-        0.0
+        -147119340.563,
+        0.0,
+        -0.0
       ],
       "L2": [
-        1486333.853,
-        2632.962,
-        70.541
+        1485548.132,
+        3487.992,
+        -37.841
       ],
       "JWST": [
-        1628004.008,
-        -346252.128,
-        -328977.841
+        1621053.697,
+        -371053.375,
+        -324355.977
       ],
       "Roman": [
-        1201807.392,
-        496923.668,
-        127311.64
+        1204408.797,
+        520421.824,
+        122126.014
       ]
     },
     "frame": "Sun\u2013Earth rotating, geocentric km",
     "states_icrf": {
       "Sun": {
-        "epoch_jd_ut": 2461401.136805556,
+        "epoch_jd_ut": 2461402.198611111,
         "position": [
-          11496150.47369591,
-          -134575526.481798,
-          -58335614.44338532
+          14262041.75605215,
+          -134347208.4711257,
+          -58236776.25676341
         ],
         "velocity": [
-          30.17175110569877,
-          2.232709266104956,
-          0.9663988690673967
+          30.12505464912951,
+          2.744766190206026,
+          1.188350554100267
         ],
         "target_header": "Target body name: Sun (10)                        {source: DE441}"
       },
       "L2": {
-        "epoch_jd_ut": 2461401.136805556,
+        "epoch_jd_ut": 2461402.198611111,
         "position": [
-          -118765.0127649296,
-          1359335.250190305,
-          589319.7856711638
+          -147483.5587294744,
+          1356285.358924832,
+          587880.9796979227
         ],
         "velocity": [
-          -0.3145113049186367,
-          -0.02958785959254598,
-          -0.01408362805422514
+          -0.3114668565572194,
+          -0.036792312671877,
+          -0.01722071667054588
         ],
         "target_header": "Target body name: SEMB-L2 (32)                    {source: Sun-EMB_L2}"
       },
       "JWST": {
-        "epoch_jd_ut": 2461401.136805556,
+        "epoch_jd_ut": 2461402.198611111,
         "position": [
-          217969.2003684414,
-          1644807.728528487,
-          354416.380267282
+          212143.3692875291,
+          1642333.816768677,
+          358381.5267274344
         ],
         "velocity": [
-          -0.06271722628035888,
-          -0.02494421355020607,
-          0.04209089014406849
+          -0.06424692086992133,
+          -0.02889523909535983,
+          0.04439782240409542
         ],
         "target_header": "Target body name: James Webb Space Telescope (spacecraft) (-170) {source: JWST_merged}"
       },
       "Roman": {
-        "epoch_jd_ut": 2461401.136805556,
+        "epoch_jd_ut": 2461402.198611111,
         "position": [
-          -589306.4058844072,
-          1013026.921865458,
-          577907.2660182432
+          -634723.1001544242,
+          1004978.816004715,
+          568769.1576674524
         ],
         "velocity": [
-          -0.5018335535614465,
-          -0.08257439578001943,
-          -0.09595992140203305
+          -0.4881344530258199,
+          -0.09266979574413431,
+          -0.1031221154244976
         ],
         "target_header": "Target body name: Roman Space Telescope (spacecraft) (-211) {source: RST_merged}"
       }
     },
     "position_kind": "JPL ephemerides (may be predicted); L2 is a reference point",
     "distances_km": {
-      "Sun": 147125041.1,
-      "L2": 1486336.2,
-      "JWST": 1696618.4,
-      "Roman": 1306706.7
+      "Sun": 147119340.6,
+      "L2": 1485552.2,
+      "JWST": 1694314.8,
+      "Roman": 1317707.9
     },
     "axes_icrf": [
       [
-        -0.07813863900013072,
-        0.9147017087219015,
-        0.39650364078585826
+        -0.09694199077723574,
+        0.9131852274256945,
+        0.39584718116418177
       ],
       [
-        -0.9969425014615277,
-        -0.07171002078682373,
-        -0.03103742415834531
+        -0.9952900323584039,
+        -0.08896239531809723,
+        -0.038515499571912706
       ],
       [
-        4.329941084030539e-05,
-        -0.39771655356545954,
-        0.9175083330112999
+        4.372818029104841e-05,
+        -0.39771652295416254,
+        0.917508346260184
       ]
     ],
-    "separation_km": 1049185.0
+    "separation_km": 1080586.5
   },
   "alerts": [],
   "capture_records": [
     {
       "name": "jwst_schedules",
-      "url": "https://science.data.nasa.gov/across/api/v1/schedule?observatory_names=JWST&date_range_begin=2026-12-26T00%3A00%3A00Z&date_range_end=2027-01-02T15%3A17%3A23.134106Z&include_observations=true&page_limit=100",
-      "retrieved_at": "2026-12-26T15:17:23.134784Z",
+      "url": "https://science.data.nasa.gov/across/api/v1/schedule?observatory_names=JWST&date_range_begin=2026-12-26T16%3A46%3A20.737397Z&date_range_end=2027-01-03T16%3A46%3A20.737397Z&include_observations=true&page_limit=100",
+      "retrieved_at": "2026-12-27T16:46:20.742817Z",
       "http_status": 200,
-      "final_url": "https://science.data.nasa.gov/across/api/v1/schedule?observatory_names=JWST&date_range_begin=2026-12-26T00%3A00%3A00Z&date_range_end=2027-01-02T15%3A17%3A23.134106Z&include_observations=true&page_limit=100",
+      "final_url": "https://science.data.nasa.gov/across/api/v1/schedule?observatory_names=JWST&date_range_begin=2026-12-26T16%3A46%3A20.737397Z&date_range_end=2027-01-03T16%3A46%3A20.737397Z&include_observations=true&page_limit=100",
       "content_type": "application/json",
       "bytes": 222764,
       "sha256": "b508470b8d643a7f556273d37af9365e30c2f274c738e824d4b66569d569a25b",
@@ -1609,7 +1627,7 @@
     {
       "name": "jwst_instruments_225ad468-585f-4f5e-8b64-09a4adfa1b7d",
       "url": "https://science.data.nasa.gov/across/api/v1/instrument?telescope_id=225ad468-585f-4f5e-8b64-09a4adfa1b7d",
-      "retrieved_at": "2026-12-26T15:17:27.343990Z",
+      "retrieved_at": "2026-12-27T16:46:25.621494Z",
       "http_status": 200,
       "final_url": "https://science.data.nasa.gov/across/api/v1/instrument?telescope_id=225ad468-585f-4f5e-8b64-09a4adfa1b7d",
       "content_type": "application/json",
@@ -1620,61 +1638,2255 @@
     {
       "name": "roman_1400",
       "url": "https://www.stsci.edu/roman-program-info/segments/?program=1400",
-      "retrieved_at": "2026-12-26T15:17:30.036310Z",
+      "retrieved_at": "2026-12-27T16:46:27.365602Z",
       "http_status": 200,
       "final_url": "https://www.stsci.edu/roman-program-info/segments/?program=1400",
       "content_type": "text/html; charset=utf-8",
       "bytes": 2433992,
-      "sha256": "8f04fee96a49892ae63362bdac3694742eed5aa417c7c532fe40dd7abd2f4e78",
+      "sha256": "0e7a15afede270580e7f384b843efb66021f0185e717ff8fe1824f202fbc52ab",
       "file": "roman_1400.raw"
     },
     {
       "name": "horizons_sun",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
-      "retrieved_at": "2026-12-26T15:17:39.724796Z",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
+      "retrieved_at": "2026-12-27T16:46:34.659852Z",
       "http_status": 200,
-      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "content_type": "application/json",
       "bytes": 7737,
-      "sha256": "11a1684a7bfbd4cef38c27afacac0f50ac74448163d0e3fa7e7c38cfde7a52e9",
+      "sha256": "a46f0c5a9076eecc85513b5e0eff168257669e47c274e55ead42f21aed2b15de",
       "file": "horizons_sun.raw"
     },
     {
       "name": "horizons_l2",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2732%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
-      "retrieved_at": "2026-12-26T15:17:42.965443Z",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2732%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
+      "retrieved_at": "2026-12-27T16:46:36.394005Z",
       "http_status": 200,
-      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2732%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2732%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "content_type": "application/json",
       "bytes": 7254,
-      "sha256": "471e4cb140bc3a2f68a97d547070c9ca3e7aa4e5ab9ff81473db9d68a86eb833",
+      "sha256": "9c0f7782a65b64239e0788de06530c3709f8f687cb06fab4fa7c2924153ee400",
       "file": "horizons_l2.raw"
     },
     {
       "name": "horizons_jwst",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-170%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
-      "retrieved_at": "2026-12-26T15:17:45.259775Z",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-170%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
+      "retrieved_at": "2026-12-27T16:46:38.261105Z",
       "http_status": 200,
-      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-170%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-170%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "content_type": "application/json",
       "bytes": 9280,
-      "sha256": "e5f582c682d713fd3c4693b4fa4bf65900199dcc60d86f323c8884c0d926e967",
+      "sha256": "235a68ce4a22131553232d322f0c226308371b56d057a4b7755ae2cf216d0e53",
       "file": "horizons_jwst.raw"
     },
     {
       "name": "horizons_roman",
-      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-211%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
-      "retrieved_at": "2026-12-26T15:17:48.460064Z",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-211%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
+      "retrieved_at": "2026-12-27T16:46:40.598223Z",
       "http_status": 200,
-      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-211%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-26+15%3A17%27&STOP_TIME=%272026-12-26+15%3A18%27&STEP_SIZE=%271+m%27",
+      "final_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-211%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27FRAME%27&VEC_CORR=%27NONE%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&START_TIME=%272026-12-27+16%3A46%27&STOP_TIME=%272026-12-27+16%3A47%27&STEP_SIZE=%271+m%27",
       "content_type": "application/json",
       "bytes": 8588,
-      "sha256": "92498147c93fd864543fd3a8420e743351dd66fad0ae4684c9c7a4090dda6d65",
+      "sha256": "db4839406da7f6ac741ce429f375bb74918df09daafd577cc0778cbc63a9f8ec",
       "file": "horizons_roman.raw"
+    },
+    {
+      "name": "attitude_roman_1_q1",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_1&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:42.468473Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_1&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2953,
+      "sha256": "5165a38d65c5b63971908bba0fc090a4525f4c4e366fec15bf0da14561417e90",
+      "file": "attitude_roman_1_q1.raw"
+    },
+    {
+      "name": "attitude_roman_1_q2",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_2&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:44.887102Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_2&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2973,
+      "sha256": "101bf809aaf870956eff64a9effc4c321686ce4265770536efb874318cc578e9",
+      "file": "attitude_roman_1_q2.raw"
+    },
+    {
+      "name": "attitude_roman_1_q3",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_3&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:46.673258Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_3&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2991,
+      "sha256": "85174d4e03f47fe9c05a5887db2eaccbf3e98342787efbb71cb2bd0c5ad1f309",
+      "file": "attitude_roman_1_q3.raw"
+    },
+    {
+      "name": "attitude_roman_1_q4",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_4&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:48.943254Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_4&result_format=json&s_time=2026-12-26T12%3A00%3A00.000&e_time=2026-12-26T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2967,
+      "sha256": "e29e68d4c72a9f9d4a60a52ade36e02a790b3b2fcffc5b1e12f9292f9a055a08",
+      "file": "attitude_roman_1_q4.raw"
+    },
+    {
+      "name": "attitude_roman_2_q1",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_1&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:50.656849Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_1&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2951,
+      "sha256": "e8cf802d6ee7bb90d085f83c0d2efc84dfb52d248a1f5cc04eb88759c047b5a8",
+      "file": "attitude_roman_2_q1.raw"
+    },
+    {
+      "name": "attitude_roman_2_q2",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_2&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:52.467625Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_2&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2977,
+      "sha256": "9279929351d95132cbc138dd73bf6aee60b518159e04c7b3f0af9e161c5ca3a0",
+      "file": "attitude_roman_2_q2.raw"
+    },
+    {
+      "name": "attitude_roman_2_q3",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_3&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:54.073644Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_3&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2984,
+      "sha256": "cc945173b9c29816d6ca48cf79b4c5b092b4bef2e7128dca4a32b67737f50d6c",
+      "file": "attitude_roman_2_q3.raw"
+    },
+    {
+      "name": "attitude_roman_2_q4",
+      "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_4&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "retrieved_at": "2026-12-27T16:46:56.608962Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data?mnemonic=SCF_AC_SDR_QBJ_4&result_format=json&s_time=2026-12-27T12%3A00%3A00.000&e_time=2026-12-27T12%3A00%3A10.000",
+      "content_type": "application/json",
+      "bytes": 2954,
+      "sha256": "59498ab367c2612b42e625a664a33cc454b51e08ef8da4cd3537c3efd6420773",
+      "file": "attitude_roman_2_q4.raw"
+    },
+    {
+      "name": "attitude_jwst_1_q1",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST1-20261226T120000-20261226T120010.csv",
+      "retrieved_at": "2026-12-27T16:46:58.438615Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST1-20261226T120000-20261226T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2657,
+      "sha256": "a8c4d07cddf63904ca0c1b86be9618d5c191087e23ffb0b7ef3c741f84745d94",
+      "file": "attitude_jwst_1_q1.raw"
+    },
+    {
+      "name": "attitude_jwst_1_q2",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST2-20261226T120000-20261226T120010.csv",
+      "retrieved_at": "2026-12-27T16:46:59.937201Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST2-20261226T120000-20261226T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2616,
+      "sha256": "670fdf42da0aeef32872c01382457ba83081bce69df599b3650befd4c050783a",
+      "file": "attitude_jwst_1_q2.raw"
+    },
+    {
+      "name": "attitude_jwst_1_q3",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST3-20261226T120000-20261226T120010.csv",
+      "retrieved_at": "2026-12-27T16:47:01.393538Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST3-20261226T120000-20261226T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2616,
+      "sha256": "46983ee660ecb70447fd6289731599b82aab48c9352d4a0e62d91bfcbb272a55",
+      "file": "attitude_jwst_1_q3.raw"
+    },
+    {
+      "name": "attitude_jwst_1_q4",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST4-20261226T120000-20261226T120010.csv",
+      "retrieved_at": "2026-12-27T16:47:03.413213Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST4-20261226T120000-20261226T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2616,
+      "sha256": "3ffed9bcf4acf89257b3bc01f5ff1bc49efcf57749d79014426dca9e8588735e",
+      "file": "attitude_jwst_1_q4.raw"
+    },
+    {
+      "name": "attitude_jwst_2_q1",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST1-20261227T120000-20261227T120010.csv",
+      "retrieved_at": "2026-12-27T16:47:05.144805Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST1-20261227T120000-20261227T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2657,
+      "sha256": "b56ae1a44be835ce7e85675257d45eb901e0b42f50e812cc6390b4461287cb87",
+      "file": "attitude_jwst_2_q1.raw"
+    },
+    {
+      "name": "attitude_jwst_2_q2",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST2-20261227T120000-20261227T120010.csv",
+      "retrieved_at": "2026-12-27T16:47:07.183948Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST2-20261227T120000-20261227T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2616,
+      "sha256": "061f3752d21ebace514fd39ed018ce8468ce0ba6d0866e3205989a16bbb9645e",
+      "file": "attitude_jwst_2_q2.raw"
+    },
+    {
+      "name": "attitude_jwst_2_q3",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST3-20261227T120000-20261227T120010.csv",
+      "retrieved_at": "2026-12-27T16:47:08.662733Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST3-20261227T120000-20261227T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2616,
+      "sha256": "75618ef64cf2275f9ce62e78a623f2a2d8e96aaa9f0921ce095b292cd8357950",
+      "file": "attitude_jwst_2_q3.raw"
+    },
+    {
+      "name": "attitude_jwst_2_q4",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST4-20261227T120000-20261227T120010.csv",
+      "retrieved_at": "2026-12-27T16:47:10.949403Z",
+      "http_status": 200,
+      "final_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3Ajwstedb%2FSA_ZATTEST4-20261227T120000-20261227T120010.csv",
+      "content_type": "application/octet-stream",
+      "bytes": 2616,
+      "sha256": "c713b22dd5e375364cdec6c289991184f8951b5834585e8bd0df24e15b9c0afa",
+      "file": "attitude_jwst_2_q4.raw"
     }
   ],
   "attitude": {
-    "status": "not_collected",
-    "detail": "Scheduled target is not measured orientation or roll. Engineering telemetry integration pending."
+    "status": "available",
+    "detail": "Archived measured attitude components, not instantaneous spacecraft telemetry. Frame and axis conventions are not validated.",
+    "roman": [
+      {
+        "mission": "Roman",
+        "requested_start": "2026-12-26T12:00:00.000Z",
+        "requested_end": "2026-12-26T12:00:10.000Z",
+        "mnemonics": [
+          "SCF_AC_SDR_QBJ_1",
+          "SCF_AC_SDR_QBJ_2",
+          "SCF_AC_SDR_QBJ_3",
+          "SCF_AC_SDR_QBJ_4"
+        ],
+        "status": "available",
+        "samples": [
+          {
+            "time": "2026-12-26T12:00:00.153Z",
+            "q": [
+              0.8124064855536626,
+              0.2794911447662447,
+              0.12159050393355768,
+              0.4970876699142623
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 0.0
+          },
+          {
+            "time": "2026-12-26T12:00:00.403Z",
+            "q": [
+              0.8124064880118744,
+              0.27949114624340093,
+              0.12159050061309598,
+              0.4970876658783889
+            ],
+            "norm": 1.0000000000000029,
+            "relative_rotation_deg": 6.831284878310981e-07
+          },
+          {
+            "time": "2026-12-26T12:00:00.653Z",
+            "q": [
+              0.8124064540009428,
+              0.2794911349513234,
+              0.1215905234828331,
+              0.4970877222185358
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 7.435056765075766e-06
+          },
+          {
+            "time": "2026-12-26T12:00:00.903Z",
+            "q": [
+              0.8124063465345598,
+              0.2794911076030136,
+              0.12159058486505629,
+              0.49708789821659227
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 3.2285402148696105e-05
+          },
+          {
+            "time": "2026-12-26T12:00:01.153Z",
+            "q": [
+              0.8124063922907574,
+              0.2794911205378509,
+              0.12159055702589003,
+              0.4970878229727141
+            ],
+            "norm": 1.0000000000000029,
+            "relative_rotation_deg": 2.1600028608678455e-05
+          },
+          {
+            "time": "2026-12-26T12:00:01.403Z",
+            "q": [
+              0.8124063818403351,
+              0.27949112046583396,
+              0.12159055903076404,
+              0.49708783960225855
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 2.3810979604839667e-05
+          },
+          {
+            "time": "2026-12-26T12:00:01.653Z",
+            "q": [
+              0.8124063807270956,
+              0.27949112101856255,
+              0.12159056325340545,
+              0.4970878400780033
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 2.4044330615070743e-05
+          },
+          {
+            "time": "2026-12-26T12:00:01.903Z",
+            "q": [
+              0.8124063204886325,
+              0.2794911060785363,
+              0.12159059601107501,
+              0.4970879389150329
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 3.7933594419320444e-05
+          },
+          {
+            "time": "2026-12-26T12:00:02.153Z",
+            "q": [
+              0.8124063756096284,
+              0.2794911175292062,
+              0.1215905642022494,
+              0.4970878501714642
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 2.5354148557252225e-05
+          },
+          {
+            "time": "2026-12-26T12:00:02.403Z",
+            "q": [
+              0.8124063877455869,
+              0.2794911185513709,
+              0.12159055541558553,
+              0.4970878319118327
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 2.2672701214612775e-05
+          },
+          {
+            "time": "2026-12-26T12:00:02.653Z",
+            "q": [
+              0.8124065183759758,
+              0.2794911475908392,
+              0.12159048487577462,
+              0.497087619345183
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 7.252580663068555e-06
+          },
+          {
+            "time": "2026-12-26T12:00:02.903Z",
+            "q": [
+              0.8124065281229705,
+              0.27949114575581585,
+              0.12159048113359748,
+              0.49708760536246405
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 9.238594410024532e-06
+          },
+          {
+            "time": "2026-12-26T12:00:03.153Z",
+            "q": [
+              0.8124064046804844,
+              0.2794911185659278,
+              0.121590550781996,
+              0.4970878053598102
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 1.9094956510209397e-05
+          },
+          {
+            "time": "2026-12-26T12:00:03.403Z",
+            "q": [
+              0.8124065771189235,
+              0.2794911621413127,
+              0.12159044935419364,
+              0.49708752384732474
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 2.0816763049764242e-05
+          },
+          {
+            "time": "2026-12-26T12:00:03.653Z",
+            "q": [
+              0.8124065970019392,
+              0.2794911693368676,
+              0.12159043554399468,
+              0.4970874906841521
+            ],
+            "norm": 1.0000000000000029,
+            "relative_rotation_deg": 2.5578570859788793e-05
+          },
+          {
+            "time": "2026-12-26T12:00:03.903Z",
+            "q": [
+              0.8124065589409861,
+              0.27949115991297163,
+              0.12159045681807583,
+              0.4970875529833206
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 1.6805482647623896e-05
+          },
+          {
+            "time": "2026-12-26T12:00:04.153Z",
+            "q": [
+              0.812406720344407,
+              0.2794912011229093,
+              0.12159036869520351,
+              0.49708728758105364
+            ],
+            "norm": 1.0000000000000033,
+            "relative_rotation_deg": 5.408562104895482e-05
+          },
+          {
+            "time": "2026-12-26T12:00:04.403Z",
+            "q": [
+              0.8124068054567264,
+              0.27949122578330154,
+              0.12159032091680685,
+              0.4970871463004231
+            ],
+            "norm": 1.0000000000000029,
+            "relative_rotation_deg": 7.395980307294299e-05
+          },
+          {
+            "time": "2026-12-26T12:00:04.653Z",
+            "q": [
+              0.8124067597914311,
+              0.2794912151886139,
+              0.12159034584352132,
+              0.49708722079252776
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 6.3478806391534e-05
+          },
+          {
+            "time": "2026-12-26T12:00:04.903Z",
+            "q": [
+              0.8124066726610644,
+              0.27949119263924727,
+              0.12159039318563719,
+              0.49708736429106487
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 4.3328892146315634e-05
+          },
+          {
+            "time": "2026-12-26T12:00:05.153Z",
+            "q": [
+              0.8124067033458204,
+              0.27949119970475567,
+              0.12159037921112607,
+              0.4970873135875359
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 5.0338975632684374e-05
+          },
+          {
+            "time": "2026-12-26T12:00:05.403Z",
+            "q": [
+              0.8124067774979961,
+              0.27949121745426325,
+              0.12159034057863097,
+              0.4970871918680206
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 6.73782857261197e-05
+          },
+          {
+            "time": "2026-12-26T12:00:05.653Z",
+            "q": [
+              0.8124069150495077,
+              0.27949125157877547,
+              0.12159026393893664,
+              0.497086966622479
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 9.911291159840982e-05
+          },
+          {
+            "time": "2026-12-26T12:00:05.903Z",
+            "q": [
+              0.8124071094143372,
+              0.2794913017282987,
+              0.12159015349231794,
+              0.4970866477838478
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 0.00014410310568675644
+          },
+          {
+            "time": "2026-12-26T12:00:06.153Z",
+            "q": [
+              0.8124070325180603,
+              0.27949128360278314,
+              0.12159019602798124,
+              0.4970867732450255
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 0.0001264286755026087
+          },
+          {
+            "time": "2026-12-26T12:00:06.403Z",
+            "q": [
+              0.812406828707166,
+              0.27949122985887487,
+              0.12159031369812534,
+              0.497087107775626
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 7.915817427046982e-05
+          },
+          {
+            "time": "2026-12-26T12:00:06.653Z",
+            "q": [
+              0.8124067557849984,
+              0.27949120982103065,
+              0.12159035499328825,
+              0.49708722812025935
+            ],
+            "norm": 1.0000000000000029,
+            "relative_rotation_deg": 6.21992854179343e-05
+          },
+          {
+            "time": "2026-12-26T12:00:06.903Z",
+            "q": [
+              0.8124067201753957,
+              0.2794912032329854,
+              0.1215903714420028,
+              0.4970872859989847
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 5.416323350021916e-05
+          },
+          {
+            "time": "2026-12-26T12:00:07.153Z",
+            "q": [
+              0.8124066962843873,
+              0.27949119920191096,
+              0.12159038224784151,
+              0.4970873246682066
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 4.880213990716286e-05
+          },
+          {
+            "time": "2026-12-26T12:00:07.403Z",
+            "q": [
+              0.8124066974374673,
+              0.2794911989594091,
+              0.12159038225475442,
+              0.4970873229183465
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 4.902638080258752e-05
+          },
+          {
+            "time": "2026-12-26T12:00:07.653Z",
+            "q": [
+              0.8124066631619279,
+              0.27949118845203474,
+              0.12159040367188939,
+              0.49708737960511934
+            ],
+            "norm": 1.0000000000000029,
+            "relative_rotation_deg": 4.096306766647251e-05
+          },
+          {
+            "time": "2026-12-26T12:00:07.903Z",
+            "q": [
+              0.8124067584389366,
+              0.2794912084733238,
+              0.12159035120340919,
+              0.49708722546762185
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 6.269993980070394e-05
+          },
+          {
+            "time": "2026-12-26T12:00:08.153Z",
+            "q": [
+              0.8124067915065579,
+              0.2794912157150336,
+              0.12159033010669323,
+              0.4970871725127338
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 7.029096708893796e-05
+          },
+          {
+            "time": "2026-12-26T12:00:08.403Z",
+            "q": [
+              0.8124067676795721,
+              0.27949121228742835,
+              0.12159034172662926,
+              0.49708721053889643
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 6.497361136496935e-05
+          },
+          {
+            "time": "2026-12-26T12:00:08.653Z",
+            "q": [
+              0.8124067451041007,
+              0.279491210251067,
+              0.12159035591553459,
+              0.49708724510903973
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 5.9985534906414155e-05
+          },
+          {
+            "time": "2026-12-26T12:00:08.903Z",
+            "q": [
+              0.8124066671541045,
+              0.27949119222529606,
+              0.12159040325885048,
+              0.49708737106005746
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 4.205374616169709e-05
+          },
+          {
+            "time": "2026-12-26T12:00:09.153Z",
+            "q": [
+              0.812406586009346,
+              0.27949117196526485,
+              0.1215904500270174,
+              0.4970875036292458
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 2.3312484018243925e-05
+          },
+          {
+            "time": "2026-12-26T12:00:09.403Z",
+            "q": [
+              0.8124066243181816,
+              0.2794911800509433,
+              0.1215904279027619,
+              0.4970874418853264
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 3.2060760352149855e-05
+          },
+          {
+            "time": "2026-12-26T12:00:09.653Z",
+            "q": [
+              0.8124066273723554,
+              0.27949118048715876,
+              0.12159042533291514,
+              0.4970874372771217
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 3.275126702750627e-05
+          },
+          {
+            "time": "2026-12-26T12:00:09.903Z",
+            "q": [
+              0.8124067806006835,
+              0.27949121870892,
+              0.12159033929900984,
+              0.4970871864047529
+            ],
+            "norm": 1.000000000000003,
+            "relative_rotation_deg": 6.812236816919483e-05
+          }
+        ],
+        "component_counts": {
+          "SCF_AC_SDR_QBJ_1": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SCF_AC_SDR_QBJ_2": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SCF_AC_SDR_QBJ_3": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SCF_AC_SDR_QBJ_4": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          }
+        },
+        "source": "MAST EDP",
+        "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data",
+        "frame_status": "absolute frame/boresight/roll convention not validated",
+        "common_timestamps": 40,
+        "invalid_norm_count": 0,
+        "sample_count": 40,
+        "first_sample": "2026-12-26T12:00:00.153Z",
+        "last_sample": "2026-12-26T12:00:09.903Z",
+        "norm_range": [
+          1.0000000000000029,
+          1.0000000000000033
+        ],
+        "max_relative_rotation_deg": 0.00014410310568675644,
+        "end_relative_rotation_deg": 6.812236816919483e-05,
+        "detail": "Measured quaternion components aligned by exact UTC timestamp; no absolute pointing or roll inferred.",
+        "sample_age_seconds_at_capture": 103570.834
+      },
+      {
+        "mission": "Roman",
+        "requested_start": "2026-12-27T12:00:00.000Z",
+        "requested_end": "2026-12-27T12:00:10.000Z",
+        "mnemonics": [
+          "SCF_AC_SDR_QBJ_1",
+          "SCF_AC_SDR_QBJ_2",
+          "SCF_AC_SDR_QBJ_3",
+          "SCF_AC_SDR_QBJ_4"
+        ],
+        "status": "available",
+        "samples": [
+          {
+            "time": "2026-12-27T12:00:00.153Z",
+            "q": [
+              0.7429886003501807,
+              0.2758033183737282,
+              0.15864061542330055,
+              0.5888409160901076
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 0.0
+          },
+          {
+            "time": "2026-12-27T12:00:00.403Z",
+            "q": [
+              0.7429885980026449,
+              0.2758033199164256,
+              0.1586406161846204,
+              0.5888409181245026
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.0690831936868345e-07
+          },
+          {
+            "time": "2026-12-27T12:00:00.653Z",
+            "q": [
+              0.7429885199558298,
+              0.27580329811042886,
+              0.15864065255198634,
+              0.5888410170182922
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 1.556037370701886e-05
+          },
+          {
+            "time": "2026-12-27T12:00:00.903Z",
+            "q": [
+              0.7429884765477707,
+              0.27580328567472473,
+              0.15864067232620543,
+              0.5888410722870304
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 2.4045580171696456e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.153Z",
+            "q": [
+              0.7429884488074913,
+              0.27580327729880133,
+              0.1586406832551844,
+              0.5888411082679333
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 2.9480517091695728e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.402Z",
+            "q": [
+              0.742988391821965,
+              0.275803260798047,
+              0.15864070962927784,
+              0.5888411807943594
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.063431595281443e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.653Z",
+            "q": [
+              0.7429883673423187,
+              0.27580325345147233,
+              0.1586407220107832,
+              0.5888412117875901
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.544901973764618e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.903Z",
+            "q": [
+              0.7429881963451376,
+              0.27580320817784487,
+              0.15864080293838606,
+              0.5888414269509861
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 7.868560650312273e-05
+          },
+          {
+            "time": "2026-12-27T12:00:02.153Z",
+            "q": [
+              0.7429882637151566,
+              0.2758032255284501,
+              0.15864077141937852,
+              0.5888413423097139
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 6.562218614864706e-05
+          },
+          {
+            "time": "2026-12-27T12:00:02.403Z",
+            "q": [
+              0.7429882872481833,
+              0.2758032299370935,
+              0.15864076063867424,
+              0.5888413134557235
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 6.11580675779533e-05
+          },
+          {
+            "time": "2026-12-27T12:00:02.653Z",
+            "q": [
+              0.7429883780907733,
+              0.27580325266045874,
+              0.1586407180643523,
+              0.5888411996591111
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 4.358458625670062e-05
+          },
+          {
+            "time": "2026-12-27T12:00:02.903Z",
+            "q": [
+              0.7429883430356992,
+              0.27580324265712536,
+              0.1586407346209681,
+              0.5888412441157649
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 5.0440161373807544e-05
+          },
+          {
+            "time": "2026-12-27T12:00:03.153Z",
+            "q": [
+              0.7429883879140265,
+              0.27580325392279803,
+              0.15864071454993836,
+              0.5888411876198871
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.176505544480146e-05
+          },
+          {
+            "time": "2026-12-27T12:00:03.402Z",
+            "q": [
+              0.7429883907629679,
+              0.27580325514199117,
+              0.1586407142157773,
+              0.5888411835441256
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.119190522395388e-05
+          },
+          {
+            "time": "2026-12-27T12:00:03.653Z",
+            "q": [
+              0.7429883454614759,
+              0.27580324333291706,
+              0.15864073638105616,
+              0.5888412402642498
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.9991219812477996e-05
+          },
+          {
+            "time": "2026-12-27T12:00:03.903Z",
+            "q": [
+              0.742988319164538,
+              0.2758032383984245,
+              0.15864074785814977,
+              0.5888412726643782
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 5.497357492872768e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.153Z",
+            "q": [
+              0.7429883961195503,
+              0.27580325905579983,
+              0.15864071349202793,
+              0.5888411751471184
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.001802006839063e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.402Z",
+            "q": [
+              0.7429884194856798,
+              0.2758032653067981,
+              0.15864070457239987,
+              0.5888411451393774
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 3.5493650354624355e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.653Z",
+            "q": [
+              0.7429884011927171,
+              0.27580325991400356,
+              0.1586407125899442,
+              0.5888411685869583
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 3.9075091698650336e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.903Z",
+            "q": [
+              0.7429884760255969,
+              0.2758032813519024,
+              0.15864067564133957,
+              0.5888410740775006
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 2.4419954955639197e-05
+          },
+          {
+            "time": "2026-12-27T12:00:05.153Z",
+            "q": [
+              0.7429884977958426,
+              0.27580329023175176,
+              0.1586406655370647,
+              0.5888410451712549
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 2.0006877301088893e-05
+          },
+          {
+            "time": "2026-12-27T12:00:05.402Z",
+            "q": [
+              0.7429884349564819,
+              0.27580327479536576,
+              0.1586406960291855,
+              0.5888411234759732
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 3.215929068445549e-05
+          },
+          {
+            "time": "2026-12-27T12:00:05.653Z",
+            "q": [
+              0.7429884765157435,
+              0.2758032858158768,
+              0.15864067621263134,
+              0.5888410712142798
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 2.4078910563471712e-05
+          },
+          {
+            "time": "2026-12-27T12:00:05.903Z",
+            "q": [
+              0.7429885908115995,
+              0.27580331578166284,
+              0.1586406208432328,
+              0.5888409278796005
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 1.8691816773693014e-06
+          },
+          {
+            "time": "2026-12-27T12:00:06.153Z",
+            "q": [
+              0.7429885032596062,
+              0.27580329210824905,
+              0.1586406608645057,
+              0.5888410386571034
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 1.890032289114468e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.402Z",
+            "q": [
+              0.7429883409210793,
+              0.2758032487334381,
+              0.1586407366590844,
+              0.5888412433888165
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 5.0469196599854385e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.653Z",
+            "q": [
+              0.7429883561472821,
+              0.2758032534233618,
+              0.15864072820211514,
+              0.5888412242584179
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.746088199414157e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.903Z",
+            "q": [
+              0.7429882250631988,
+              0.2758032180955025,
+              0.15864078519640173,
+              0.588841390849754
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 7.293603473244435e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.153Z",
+            "q": [
+              0.7429882444107742,
+              0.2758032224852093,
+              0.15864077366866802,
+              0.5888413674870148
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 6.920118056995247e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.402Z",
+            "q": [
+              0.7429881692044125,
+              0.2758032008916766,
+              0.1586408093451658,
+              0.5888414628832559
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 8.391648253026648e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.653Z",
+            "q": [
+              0.7429882267535508,
+              0.27580321519477763,
+              0.15864078434918089,
+              0.5888413903038027
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 7.280261744442343e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.903Z",
+            "q": [
+              0.7429882412447503,
+              0.27580321717682166,
+              0.15864077801642326,
+              0.588841372796862
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 7.00992362265856e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.153Z",
+            "q": [
+              0.742988355089305,
+              0.2758032475338768,
+              0.15864072676360347,
+              0.5888412287394398
+            ],
+            "norm": 1.0000000000000009,
+            "relative_rotation_deg": 4.798054760175225e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.403Z",
+            "q": [
+              0.7429883081713986,
+              0.27580323601664497,
+              0.15864075005894723,
+              0.5888412870579693
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 5.705405916825586e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.653Z",
+            "q": [
+              0.74298835489198,
+              0.27580324900780817,
+              0.15864073075960988,
+              0.5888412272214851
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.795989521204452e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.903Z",
+            "q": [
+              0.7429882692096769,
+              0.2758032256127965,
+              0.15864077042212266,
+              0.5888413356060036
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 6.464800847829427e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.153Z",
+            "q": [
+              0.7429883560509241,
+              0.2758032492353413,
+              0.15864073035394588,
+              0.5888412257618699
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 4.7740540184064736e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.403Z",
+            "q": [
+              0.7429882949053973,
+              0.27580323313312705,
+              0.15864075960258076,
+              0.5888413025761712
+            ],
+            "norm": 1.0000000000000007,
+            "relative_rotation_deg": 5.962303737697798e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.653Z",
+            "q": [
+              0.7429884088258453,
+              0.2758032625700959,
+              0.15864070758815563,
+              0.5888411590590962
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 3.7540570133862914e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.903Z",
+            "q": [
+              0.7429883499287313,
+              0.27580324577778004,
+              0.15864073578917195,
+              0.5888412336418823
+            ],
+            "norm": 1.0000000000000004,
+            "relative_rotation_deg": 4.9061803801873785e-05
+          }
+        ],
+        "component_counts": {
+          "SCF_AC_SDR_QBJ_1": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SCF_AC_SDR_QBJ_2": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SCF_AC_SDR_QBJ_3": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SCF_AC_SDR_QBJ_4": {
+            "returned": 42,
+            "in_window": 40,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          }
+        },
+        "source": "MAST EDP",
+        "url": "https://mast.stsci.edu/edp/api/v0.1/mnemonics/spa/roman/data",
+        "frame_status": "absolute frame/boresight/roll convention not validated",
+        "common_timestamps": 40,
+        "invalid_norm_count": 0,
+        "sample_count": 40,
+        "first_sample": "2026-12-27T12:00:00.153Z",
+        "last_sample": "2026-12-27T12:00:09.903Z",
+        "norm_range": [
+          1.0000000000000004,
+          1.0000000000000009
+        ],
+        "max_relative_rotation_deg": 8.391648253026648e-05,
+        "end_relative_rotation_deg": 4.9061803801873785e-05,
+        "detail": "Measured quaternion components aligned by exact UTC timestamp; no absolute pointing or roll inferred.",
+        "sample_age_seconds_at_capture": 17170.834
+      }
+    ],
+    "roman_relative_comparison": {
+      "first_time": "2026-12-26T12:00:00.153Z",
+      "last_time": "2026-12-27T12:00:00.153Z",
+      "degrees": 13.865894924561422,
+      "detail": "Shortest unsigned relative orientation change between two measured quaternions, in the archive's convention. Not a boresight displacement or roll angle."
+    },
+    "jwst": [
+      {
+        "mission": "JWST",
+        "requested_start": "2026-12-26T12:00:00.000Z",
+        "requested_end": "2026-12-26T12:00:10.000Z",
+        "mnemonics": [
+          "SA_ZATTEST1",
+          "SA_ZATTEST2",
+          "SA_ZATTEST3",
+          "SA_ZATTEST4"
+        ],
+        "status": "available",
+        "samples": [
+          {
+            "time": "2026-12-26T12:00:00.078Z",
+            "q": [
+              -0.3504136205,
+              0.1500970721,
+              0.5867424011,
+              0.7144330144
+            ],
+            "norm": 1.000000006899087,
+            "relative_rotation_deg": 0.0
+          },
+          {
+            "time": "2026-12-26T12:00:00.334Z",
+            "q": [
+              -0.3504115343,
+              0.1500204057,
+              0.5867210627,
+              0.7144676447
+            ],
+            "norm": 0.9999999931179276,
+            "relative_rotation_deg": 0.00994815380352705
+          },
+          {
+            "time": "2026-12-26T12:00:00.590Z",
+            "q": [
+              -0.3504093587,
+              0.1499439031,
+              0.5866997242,
+              0.714502275
+            ],
+            "norm": 0.9999999800489694,
+            "relative_rotation_deg": 0.019879985486935304
+          },
+          {
+            "time": "2026-12-26T12:00:00.846Z",
+            "q": [
+              -0.3504071534,
+              0.149867177,
+              0.5866784453,
+              0.7145369649
+            ],
+            "norm": 1.0000000081419846,
+            "relative_rotation_deg": 0.029835564659738918
+          },
+          {
+            "time": "2026-12-26T12:00:01.102Z",
+            "q": [
+              -0.3504051864,
+              0.1497904658,
+              0.5866570473,
+              0.7145715356
+            ],
+            "norm": 0.9999999744685478,
+            "relative_rotation_deg": 0.03978686813612926
+          },
+          {
+            "time": "2026-12-26T12:00:01.358Z",
+            "q": [
+              -0.3504031897,
+              0.1497137249,
+              0.5866357684,
+              0.7146061063
+            ],
+            "norm": 1.000000003351436,
+            "relative_rotation_deg": 0.04973791368237129
+          },
+          {
+            "time": "2026-12-26T12:00:01.614Z",
+            "q": [
+              -0.3504008949,
+              0.1496371627,
+              0.5866143703,
+              0.7146408558
+            ],
+            "norm": 1.0000000199143244,
+            "relative_rotation_deg": 0.059683232146835095
+          },
+          {
+            "time": "2026-12-26T12:00:01.870Z",
+            "q": [
+              -0.3503983319,
+              0.1495606452,
+              0.5865929723,
+              0.7146756649
+            ],
+            "norm": 0.9999999993714742,
+            "relative_rotation_deg": 0.06962753245859349
+          },
+          {
+            "time": "2026-12-26T12:00:02.126Z",
+            "q": [
+              -0.3503966331,
+              0.1494836062,
+              0.586571753,
+              0.7147100568
+            ],
+            "norm": 1.0000000178594624,
+            "relative_rotation_deg": 0.0795980267737305
+          },
+          {
+            "time": "2026-12-26T12:00:02.382Z",
+            "q": [
+              -0.350394547,
+              0.1494068801,
+              0.5865504146,
+              0.7147446275
+            ],
+            "norm": 1.0000000128980482,
+            "relative_rotation_deg": 0.0895494985719076
+          },
+          {
+            "time": "2026-12-26T12:00:02.638Z",
+            "q": [
+              -0.350391537,
+              0.1493305117,
+              0.5865288973,
+              0.714779675
+            ],
+            "norm": 0.9999999810434327,
+            "relative_rotation_deg": 0.09949425081491135
+          },
+          {
+            "time": "2026-12-26T12:00:02.894Z",
+            "q": [
+              -0.3503899276,
+              0.1492532343,
+              0.5865077972,
+              0.7148139477
+            ],
+            "norm": 1.0000000026576992,
+            "relative_rotation_deg": 0.10947979532307953
+          },
+          {
+            "time": "2026-12-26T12:00:03.150Z",
+            "q": [
+              -0.3503882587,
+              0.1491762102,
+              0.586486578,
+              0.7148482203
+            ],
+            "norm": 0.9999999788823398,
+            "relative_rotation_deg": 0.11944329390651144
+          },
+          {
+            "time": "2026-12-26T12:00:03.406Z",
+            "q": [
+              -0.3503857255,
+              0.1490999013,
+              0.5864650011,
+              0.7148830891
+            ],
+            "norm": 0.9999999828991062,
+            "relative_rotation_deg": 0.12937411773515622
+          },
+          {
+            "time": "2026-12-26T12:00:03.662Z",
+            "q": [
+              -0.3503831029,
+              0.1490234584,
+              0.5864435434,
+              0.7149179578
+            ],
+            "norm": 1.0000000129658992,
+            "relative_rotation_deg": 0.13931543330405913
+          },
+          {
+            "time": "2026-12-26T12:00:03.918Z",
+            "q": [
+              -0.3503813446,
+              0.1489466727,
+              0.586422205,
+              0.7149522901
+            ],
+            "norm": 0.9999999887942007,
+            "relative_rotation_deg": 0.14926110556395825
+          },
+          {
+            "time": "2026-12-26T12:00:04.174Z",
+            "q": [
+              -0.3503794968,
+              0.1488698274,
+              0.5864009857,
+              0.7149866223
+            ],
+            "norm": 1.0000000016929107,
+            "relative_rotation_deg": 0.1592097221807385
+          },
+          {
+            "time": "2026-12-26T12:00:04.430Z",
+            "q": [
+              -0.3503773212,
+              0.1487932354,
+              0.5863794088,
+              0.7150213122
+            ],
+            "norm": 0.9999999910384675,
+            "relative_rotation_deg": 0.1691600381169438
+          },
+          {
+            "time": "2026-12-26T12:00:04.686Z",
+            "q": [
+              -0.3503751159,
+              0.1487164348,
+              0.5863580704,
+              0.7150558829
+            ],
+            "norm": 1.0000000011073353,
+            "relative_rotation_deg": 0.1791193884849033
+          },
+          {
+            "time": "2026-12-26T12:00:04.942Z",
+            "q": [
+              -0.3503734469,
+              0.1486396343,
+              0.5863367319,
+              0.7150901556
+            ],
+            "norm": 0.9999999934943148,
+            "relative_rotation_deg": 0.1890636242782671
+          },
+          {
+            "time": "2026-12-26T12:00:05.198Z",
+            "q": [
+              -0.3503714204,
+              0.1485628188,
+              0.5863153934,
+              0.7151246667
+            ],
+            "norm": 1.0000000364117485,
+            "relative_rotation_deg": 0.19902126397403955
+          },
+          {
+            "time": "2026-12-26T12:00:05.454Z",
+            "q": [
+              -0.350369066,
+              0.148486346,
+              0.5862938166,
+              0.715159297
+            ],
+            "norm": 0.9999999684135359,
+            "relative_rotation_deg": 0.20895729606372043
+          },
+          {
+            "time": "2026-12-26T12:00:05.710Z",
+            "q": [
+              -0.3503668904,
+              0.1484095752,
+              0.5862724781,
+              0.7151938081
+            ],
+            "norm": 0.9999999808108522,
+            "relative_rotation_deg": 0.2189108306026551
+          },
+          {
+            "time": "2026-12-26T12:00:05.966Z",
+            "q": [
+              -0.3503648639,
+              0.1483327746,
+              0.5862511992,
+              0.7152282
+            ],
+            "norm": 0.999999998257439,
+            "relative_rotation_deg": 0.22885984570258144
+          },
+          {
+            "time": "2026-12-26T12:00:06.222Z",
+            "q": [
+              -0.3503628671,
+              0.148255825,
+              0.58622998,
+              0.7152625322
+            ],
+            "norm": 1.0000000038544596,
+            "relative_rotation_deg": 0.23881946184320169
+          },
+          {
+            "time": "2026-12-26T12:00:06.478Z",
+            "q": [
+              -0.3503606319,
+              0.1481790096,
+              0.5862085819,
+              0.7152971029
+            ],
+            "norm": 1.000000019090873,
+            "relative_rotation_deg": 0.24878207889920767
+          },
+          {
+            "time": "2026-12-26T12:00:06.734Z",
+            "q": [
+              -0.3503585756,
+              0.1481020749,
+              0.5861873031,
+              0.7153314948
+            ],
+            "norm": 1.0000000289272994,
+            "relative_rotation_deg": 0.25874476054964995
+          },
+          {
+            "time": "2026-12-26T12:00:06.990Z",
+            "q": [
+              -0.3503566384,
+              0.1480251551,
+              0.586165905,
+              0.7153658271
+            ],
+            "norm": 0.9999999776901315,
+            "relative_rotation_deg": 0.2687062573034723
+          },
+          {
+            "time": "2026-12-26T12:00:07.246Z",
+            "q": [
+              -0.3503544629,
+              0.1479483247,
+              0.5861445069,
+              0.7154003382
+            ],
+            "norm": 0.9999999916606013,
+            "relative_rotation_deg": 0.27866751124554745
+          },
+          {
+            "time": "2026-12-26T12:00:07.502Z",
+            "q": [
+              -0.3503521681,
+              0.147871688,
+              0.5861231685,
+              0.7154347897
+            ],
+            "norm": 0.9999999923849513,
+            "relative_rotation_deg": 0.28860508988640654
+          },
+          {
+            "time": "2026-12-26T12:00:07.758Z",
+            "q": [
+              -0.3503502309,
+              0.1477948725,
+              0.58610183,
+              0.7154691219
+            ],
+            "norm": 1.0000000140753402,
+            "relative_rotation_deg": 0.29855433786306496
+          },
+          {
+            "time": "2026-12-26T12:00:08.014Z",
+            "q": [
+              -0.3503482342,
+              0.1477180421,
+              0.5860803723,
+              0.7155035138
+            ],
+            "norm": 0.9999999931121843,
+            "relative_rotation_deg": 0.3085113491898654
+          },
+          {
+            "time": "2026-12-26T12:00:08.270Z",
+            "q": [
+              -0.3503462076,
+              0.1476411819,
+              0.5860590339,
+              0.7155379057
+            ],
+            "norm": 1.0000000347409368,
+            "relative_rotation_deg": 0.3184680922911421
+          },
+          {
+            "time": "2026-12-26T12:00:08.526Z",
+            "q": [
+              -0.3503441811,
+              0.1475643516,
+              0.5860376358,
+              0.715572238
+            ],
+            "norm": 1.0000000107320701,
+            "relative_rotation_deg": 0.32842078714220363
+          },
+          {
+            "time": "2026-12-26T12:00:08.782Z",
+            "q": [
+              -0.3503422439,
+              0.1474874318,
+              0.5860162973,
+              0.7156065106
+            ],
+            "norm": 1.0000000045570783,
+            "relative_rotation_deg": 0.33837789973471477
+          },
+          {
+            "time": "2026-12-26T12:00:09.038Z",
+            "q": [
+              -0.3503401875,
+              0.1474106908,
+              0.5859948397,
+              0.7156409025
+            ],
+            "norm": 1.0000000061128558,
+            "relative_rotation_deg": 0.3483260260946209
+          },
+          {
+            "time": "2026-12-26T12:00:09.294Z",
+            "q": [
+              -0.3503381014,
+              0.1473339945,
+              0.585973382,
+              0.7156752944
+            ],
+            "norm": 1.0000000113274636,
+            "relative_rotation_deg": 0.3582697115141459
+          },
+          {
+            "time": "2026-12-26T12:00:09.550Z",
+            "q": [
+              -0.350336045,
+              0.1472571492,
+              0.5859519839,
+              0.7157096267
+            ],
+            "norm": 1.000000004802076,
+            "relative_rotation_deg": 0.36822401458307125
+          },
+          {
+            "time": "2026-12-26T12:00:09.806Z",
+            "q": [
+              -0.3503340185,
+              0.1471801549,
+              0.5859305859,
+              0.715743959
+            ],
+            "norm": 0.9999999944264286,
+            "relative_rotation_deg": 0.3781933254597199
+          }
+        ],
+        "component_counts": {
+          "SA_ZATTEST1": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SA_ZATTEST2": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SA_ZATTEST3": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SA_ZATTEST4": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          }
+        },
+        "source": "MAST JWST engineering archive",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file",
+        "frame_status": "absolute frame/boresight/roll convention not validated",
+        "common_timestamps": 39,
+        "invalid_norm_count": 0,
+        "sample_count": 39,
+        "first_sample": "2026-12-26T12:00:00.078Z",
+        "last_sample": "2026-12-26T12:00:09.806Z",
+        "norm_range": [
+          0.9999999684135359,
+          1.0000000364117485
+        ],
+        "max_relative_rotation_deg": 0.3781933254597199,
+        "end_relative_rotation_deg": 0.3781933254597199,
+        "detail": "Measured quaternion components aligned by exact UTC timestamp; no absolute pointing or roll inferred.",
+        "sample_age_seconds_at_capture": 103570.931
+      },
+      {
+        "mission": "JWST",
+        "requested_start": "2026-12-27T12:00:00.000Z",
+        "requested_end": "2026-12-27T12:00:10.000Z",
+        "mnemonics": [
+          "SA_ZATTEST1",
+          "SA_ZATTEST2",
+          "SA_ZATTEST3",
+          "SA_ZATTEST4"
+        ],
+        "status": "available",
+        "samples": [
+          {
+            "time": "2026-12-27T12:00:00.250Z",
+            "q": [
+              -0.4254995584,
+              0.3244764209,
+              0.5781459212,
+              0.6159647107
+            ],
+            "norm": 1.0000000264732998,
+            "relative_rotation_deg": 0.0
+          },
+          {
+            "time": "2026-12-27T12:00:00.506Z",
+            "q": [
+              -0.4254995584,
+              0.3244764507,
+              0.5781458616,
+              0.6159647107
+            ],
+            "norm": 1.0000000016852029,
+            "relative_rotation_deg": 7.087791427967993e-06
+          },
+          {
+            "time": "2026-12-27T12:00:00.762Z",
+            "q": [
+              -0.4254995584,
+              0.3244764209,
+              0.5781458616,
+              0.6159647107
+            ],
+            "norm": 0.999999992015805,
+            "relative_rotation_deg": 5.572545215401617e-06
+          },
+          {
+            "time": "2026-12-27T12:00:01.018Z",
+            "q": [
+              -0.4254996479,
+              0.3244764209,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 1.0000000278440193,
+            "relative_rotation_deg": 1.2320873816786548e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.274Z",
+            "q": [
+              -0.4254995883,
+              0.3244763613,
+              0.5781459808,
+              0.6159646511
+            ],
+            "norm": 1.000000017602948,
+            "relative_rotation_deg": 1.2273502972716972e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.530Z",
+            "q": [
+              -0.4254996479,
+              0.3244764209,
+              0.5781458616,
+              0.6159646511
+            ],
+            "norm": 0.9999999933865245,
+            "relative_rotation_deg": 1.3568257571021457e-05
+          },
+          {
+            "time": "2026-12-27T12:00:01.786Z",
+            "q": [
+              -0.4254995584,
+              0.3244764209,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999897618052,
+            "relative_rotation_deg": 5.380224554758853e-06
+          },
+          {
+            "time": "2026-12-27T12:00:02.042Z",
+            "q": [
+              -0.4254995584,
+              0.3244763911,
+              0.5781459212,
+              0.6159647107
+            ],
+            "norm": 1.0000000168039032,
+            "relative_rotation_deg": 3.2300649724355975e-06
+          },
+          {
+            "time": "2026-12-27T12:00:02.298Z",
+            "q": [
+              -0.4254996479,
+              0.3244764507,
+              0.578145802,
+              0.6159647107
+            ],
+            "norm": 1.0000000053099256,
+            "relative_rotation_deg": 1.724937601828308e-05
+          },
+          {
+            "time": "2026-12-27T12:00:02.554Z",
+            "q": [
+              -0.4254995883,
+              0.3244763911,
+              0.5781458616,
+              0.6159647107
+            ],
+            "norm": 0.9999999950688454,
+            "relative_rotation_deg": 7.556068818668323e-06
+          },
+          {
+            "time": "2026-12-27T12:00:02.810Z",
+            "q": [
+              -0.4254996479,
+              0.3244763911,
+              0.5781458616,
+              0.6159646511
+            ],
+            "norm": 0.9999999837171275,
+            "relative_rotation_deg": 1.3642903337123219e-05
+          },
+          {
+            "time": "2026-12-27T12:00:03.066Z",
+            "q": [
+              -0.4254995883,
+              0.3244763613,
+              0.5781458616,
+              0.6159647107
+            ],
+            "norm": 0.9999999853994493,
+            "relative_rotation_deg": 9.10355381804819e-06
+          },
+          {
+            "time": "2026-12-27T12:00:03.322Z",
+            "q": [
+              -0.4254995883,
+              0.3244764805,
+              0.5781458616,
+              0.6159646511
+            ],
+            "norm": 0.9999999873655436,
+            "relative_rotation_deg": 1.1471223642483932e-05
+          },
+          {
+            "time": "2026-12-27T12:00:03.578Z",
+            "q": [
+              -0.4254995584,
+              0.3244763911,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.999999980092408,
+            "relative_rotation_deg": 5.482476075189978e-06
+          },
+          {
+            "time": "2026-12-27T12:00:03.834Z",
+            "q": [
+              -0.4254995883,
+              0.3244763911,
+              0.5781458616,
+              0.6159647703
+            ],
+            "norm": 1.0000000317803435,
+            "relative_rotation_deg": 1.078513250882421e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.090Z",
+            "q": [
+              -0.4254995584,
+              0.3244764209,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999897618052,
+            "relative_rotation_deg": 5.380224554758853e-06
+          },
+          {
+            "time": "2026-12-27T12:00:04.346Z",
+            "q": [
+              -0.4254996181,
+              0.3244763613,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999958253376,
+            "relative_rotation_deg": 1.1302883044284953e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.602Z",
+            "q": [
+              -0.4254996479,
+              0.3244763315,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999988358316,
+            "relative_rotation_deg": 1.570821654375167e-05
+          },
+          {
+            "time": "2026-12-27T12:00:04.858Z",
+            "q": [
+              -0.4254996479,
+              0.3244763911,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 1.0000000181746225,
+            "relative_rotation_deg": 1.2750895504014851e-05
+          },
+          {
+            "time": "2026-12-27T12:00:05.114Z",
+            "q": [
+              -0.4254996181,
+              0.3244764209,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 1.0000000151641304,
+            "relative_rotation_deg": 9.579437894998874e-06
+          },
+          {
+            "time": "2026-12-27T12:00:05.370Z",
+            "q": [
+              -0.4254996479,
+              0.3244764507,
+              0.5781458616,
+              0.6159646511
+            ],
+            "norm": 1.0000000030559222,
+            "relative_rotation_deg": 1.424545737468066e-05
+          },
+          {
+            "time": "2026-12-27T12:00:05.626Z",
+            "q": [
+              -0.4254995883,
+              0.3244763613,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999831454494,
+            "relative_rotation_deg": 8.965299177936971e-06
+          },
+          {
+            "time": "2026-12-27T12:00:05.882Z",
+            "q": [
+              -0.4254996181,
+              0.3244763315,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999861559424,
+            "relative_rotation_deg": 1.3306009725462622e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.138Z",
+            "q": [
+              -0.4254996479,
+              0.3244763315,
+              0.5781459808,
+              0.6159645915
+            ],
+            "norm": 0.9999999965818388,
+            "relative_rotation_deg": 2.077551912038961e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.394Z",
+            "q": [
+              -0.4254995883,
+              0.3244763017,
+              0.5781459808,
+              0.6159646511
+            ],
+            "norm": 0.9999999982641588,
+            "relative_rotation_deg": 1.6767691407469188e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.650Z",
+            "q": [
+              -0.4254996181,
+              0.3244764209,
+              0.5781459808,
+              0.6159645915
+            ],
+            "norm": 1.0000000129101378,
+            "relative_rotation_deg": 1.6661521969155102e-05
+          },
+          {
+            "time": "2026-12-27T12:00:06.906Z",
+            "q": [
+              -0.4254997075,
+              0.3244763017,
+              0.5781458616,
+              0.6159647107
+            ],
+            "norm": 1.0000000167802179,
+            "relative_rotation_deg": 2.288897260334143e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.162Z",
+            "q": [
+              -0.4254995584,
+              0.3244763315,
+              0.5781459212,
+              0.6159647107
+            ],
+            "norm": 0.999999997465112,
+            "relative_rotation_deg": 9.690195101632377e-06
+          },
+          {
+            "time": "2026-12-27T12:00:07.418Z",
+            "q": [
+              -0.4254996777,
+              0.3244763613,
+              0.5781459212,
+              0.6159645915
+            ],
+            "norm": 0.9999999844736251,
+            "relative_rotation_deg": 1.9923553275750507e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.674Z",
+            "q": [
+              -0.4254996181,
+              0.3244762719,
+              0.5781459808,
+              0.6159646511
+            ],
+            "norm": 1.0000000012746535,
+            "relative_rotation_deg": 2.0573712895583543e-05
+          },
+          {
+            "time": "2026-12-27T12:00:07.930Z",
+            "q": [
+              -0.4254996777,
+              0.3244763613,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 1.0000000211851163,
+            "relative_rotation_deg": 1.6727559143488364e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.186Z",
+            "q": [
+              -0.4254996479,
+              0.3244762719,
+              0.5781459808,
+              0.6159646511
+            ],
+            "norm": 1.0000000139545426,
+            "relative_rotation_deg": 2.208939168475477e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.442Z",
+            "q": [
+              -0.4254996479,
+              0.3244763911,
+              0.5781459808,
+              0.6159645915
+            ],
+            "norm": 1.00000001592063,
+            "relative_rotation_deg": 1.867094606062509e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.698Z",
+            "q": [
+              -0.4254996479,
+              0.3244763315,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999988358316,
+            "relative_rotation_deg": 1.570821654375167e-05
+          },
+          {
+            "time": "2026-12-27T12:00:08.954Z",
+            "q": [
+              -0.4254996777,
+              0.3244762719,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 0.9999999921769339,
+            "relative_rotation_deg": 2.2574655959003167e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.210Z",
+            "q": [
+              -0.4254997373,
+              0.3244763017,
+              0.5781459212,
+              0.6159645915
+            ],
+            "norm": 0.9999999904946185,
+            "relative_rotation_deg": 2.786437517012992e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.466Z",
+            "q": [
+              -0.4254997373,
+              0.3244763315,
+              0.5781459212,
+              0.6159645915
+            ],
+            "norm": 1.0000000001640126,
+            "relative_rotation_deg": 2.6508579552287828e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.722Z",
+            "q": [
+              -0.4254997373,
+              0.3244762719,
+              0.5781459212,
+              0.6159646511
+            ],
+            "norm": 1.0000000175367163,
+            "relative_rotation_deg": 2.752070945695275e-05
+          },
+          {
+            "time": "2026-12-27T12:00:09.978Z",
+            "q": [
+              -0.4254997075,
+              0.3244762421,
+              0.5781459808,
+              0.6159646511
+            ],
+            "norm": 1.0000000296449305,
+            "relative_rotation_deg": 2.837026597841508e-05
+          }
+        ],
+        "component_counts": {
+          "SA_ZATTEST1": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SA_ZATTEST2": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SA_ZATTEST3": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          },
+          "SA_ZATTEST4": {
+            "returned": 41,
+            "in_window": 39,
+            "before": 1,
+            "after": 1,
+            "invalid": 0
+          }
+        },
+        "source": "MAST JWST engineering archive",
+        "url": "https://mast.stsci.edu/api/v0.1/Download/file",
+        "frame_status": "absolute frame/boresight/roll convention not validated",
+        "common_timestamps": 39,
+        "invalid_norm_count": 0,
+        "sample_count": 39,
+        "first_sample": "2026-12-27T12:00:00.250Z",
+        "last_sample": "2026-12-27T12:00:09.978Z",
+        "norm_range": [
+          0.999999980092408,
+          1.0000000317803435
+        ],
+        "max_relative_rotation_deg": 2.837026597841508e-05,
+        "end_relative_rotation_deg": 2.837026597841508e-05,
+        "detail": "Measured quaternion components aligned by exact UTC timestamp; no absolute pointing or roll inferred.",
+        "sample_age_seconds_at_capture": 17170.759
+      }
+    ],
+    "jwst_relative_comparison": {
+      "first_time": "2026-12-26T12:00:00.078Z",
+      "last_time": "2026-12-27T12:00:00.250Z",
+      "degrees": 24.575003913599417,
+      "detail": "Shortest unsigned relative orientation change between two measured quaternions, in the archive's convention. Not a boresight displacement or roll angle."
+    }
+  },
+  "schedule_comparison": {
+    "status": "comparable",
+    "previous_capture": "2026-12-26T15:17:23.134106Z",
+    "common_start": "2026-12-26T16:46:20.737397Z",
+    "common_end": "2027-01-02T15:17:23.134106Z",
+    "shared_scopes": [
+      [
+        "JWST",
+        "NASA ACROSS",
+        ""
+      ],
+      [
+        "Roman",
+        "STScI segment status",
+        "1400"
+      ]
+    ],
+    "unchanged": 70,
+    "modified": 0,
+    "newly_returned": [],
+    "not_returned": [],
+    "ambiguous_duplicate_keys": 0,
+    "detail": "Only the overlapping reporting window and successful matching source scopes are compared. Newly returned or missing records are archive/report differences, not verified additions/cancellations or maneuvers."
   }
 }

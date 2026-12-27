@@ -101,6 +101,20 @@ footer{padding:19px 0;color:var(--faint)}
 .stamp{color:var(--ink)}
 #pairs{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
 #pairs button{white-space:normal}
+#attGrid{margin-top:14px}
+.attPanel{background:#0c1520;border-radius:9px;padding:14px 16px;border:1px solid var(--edge);min-width:0;overflow-wrap:anywhere}
+.attAngle{font:500 22px/1.3 var(--mono);color:var(--mission);letter-spacing:-.6px}
+.attPanel .note{margin-top:12px;padding-top:12px}
+.attPanel .stamp,.attRange{font:12px/1.6 var(--mono)}
+.attRange{display:block;margin-top:7px;color:#bdccdd}
+.attPanel .chart{margin-top:5px}
+.attStats{font:12px/1.6 var(--mono);margin-top:4px}
+.attPanel .small{font-size:12px}
+.attPanel .late{color:var(--w)}
+.attPanel details{margin-top:9px}
+.attPanel summary{font-size:12px;font-weight:500;color:var(--blue)}
+.attPanel .stamp,.attStats{white-space:normal}
+@media(max-width:600px){.attPanel{padding:12px}.attPanel .stamp,.attRange{font-size:11px}}
 [hidden]{display:none!important}
 @media (max-width:930px){body{padding-inline:18px}.chartGrid{grid-template-columns:1fr}.source{grid-template-columns:1fr 1fr}.source div:last-child{grid-column:1/-1}.grid,main{gap:12px}#stateBar>span:last-child{margin-left:0}.pad,.mission{padding:15px 16px}}
 @media (max-width:640px){body{padding-inline:12px}header{padding:17px 0 13px}.brand svg{width:37px;height:37px}.brand{gap:10px}.tools{width:100%;justify-content:space-between;gap:10px}.clock{gap:6px;flex-wrap:wrap}#clock{font-size:17px}#todayLabel{font-size:11px}.grid{grid-template-columns:1fr}.mission{min-height:0}.pad,.mission{padding:14px}.target{margin:6px 0}.info,.notice,.small{font-size:12px}.row{gap:6px}.actions{gap:5px}button,select{padding-inline:8px}.legend{gap:12px}.tag{font-size:13px}.source{grid-template-columns:1fr}.source div:last-child{grid-column:auto}#stateBar{font-size:12px;gap:4px 12px}.chart>svg{font-size:10px}td:first-child,th:first-child{padding-left:14px}#pagination{padding-inline:14px}td,th{padding:10px 8px}main{margin-top:13px}#tableContainer table,#tableContainer tbody{display:block}#tableContainer thead{display:none}#tableContainer tr{display:grid;grid-template-columns:1fr auto;gap:5px 8px;padding:12px 14px;border-top:1px solid var(--edge)}#tableContainer td{padding:0;border:0}#tableContainer td:nth-child(2){grid-area:1/2}#tableContainer td:nth-child(3){grid-column:1/-1;font-size:14px}#tableContainer td:nth-child(3) button{font-size:14px}#tableContainer td:nth-child(5){text-align:right}#tableContainer td:nth-child(6){grid-column:1/-1}.kicker{font-size:10px}}
@@ -135,11 +149,11 @@ footer{padding:19px 0;color:var(--faint)}
 </div>
 <div id="timeline" class="chart"></div>
 <div class="row"><div class="legend"><span>━ Timed interval</span><span>◆ Start only</span><span>│ Current UTC</span></div><span class="small" id="totals"></span></div>
-<p class="notice">Schedule times describe plans. A gap means this snapshot has no matching entry. Execution and live pointing are unverified.</p>
+<p class="notice" id="scheduleDelta"></p><p class="notice">Schedule times describe plans. A gap means this snapshot has no matching entry. Execution and telescope pointing remain unverified.</p>
 </section>
 <div class="grid chartGrid">
 <section class="panel pad">
-<div class="row"><h2>Targets on the sky</h2><div class="legend"><span class="Roman"><i class="dot"></i>Roman</span><span class="JWST"><i class="dot"></i>Webb</span></div></div>
+<div class="row"><h2>Planned targets on the sky</h2><div class="legend"><span class="Roman"><i class="dot"></i>Roman</span><span class="JWST"><i class="dot"></i>Webb</span></div></div>
 <div class="info" id="skyInfo"></div>
 <div class="chart" id="sky"></div>
 <div class="note" id="overlap"></div>
@@ -152,6 +166,11 @@ footer{padding:19px 0;color:var(--faint)}
 <div class="note" id="geoDetail"></div>
 </section>
 </div>
+<section class="panel pad" aria-labelledby="attTitle">
+<div class="row"><h2 id="attTitle">Measured spacecraft attitude</h2><span class="eyebrow" id="attState">Archive</span></div>
+<p class="info" id="attNote"></p>
+<div class="grid chartGrid" id="attGrid"></div>
+</section>
 <section class="panel">
 <div class="row pad"><div><h2 id="listTitle">Upcoming observations</h2><p class="info" id="listInfo"></p></div>
 <div class="controls">
@@ -162,9 +181,9 @@ footer{padding:19px 0;color:var(--faint)}
 <div id="tableContainer"></div>
 <div class="row" id="pagination"><span class="small" id="summary"></span><div class="controls"><button id="back">Previous</button><button id="more">Next</button></div></div>
 </section>
-<details open class="panel pad"><summary>Sources and coverage</summary><div id="sources"></div><p class="notice">JPL ephemerides are calculated positions. Live telemetry is not displayed. The UTC clock uses this device. Schedule updates depend on the snapshot producer. Opening a local file pauses polling. Source links open separately.</p></details>
+<details open class="panel pad"><summary>Sources and coverage</summary><div id="sources"></div><p class="notice">JPL ephemerides give calculated positions. Attitude windows show archived engineering measurements. No live telemetry is displayed. The UTC clock uses this device. Schedule updates depend on the snapshot producer. Opening a local file pauses polling. Source links open separately.</p></details>
 </main>
-<footer><span>NVCPP · Carl Dean Cline Sr.</span><span>Sky coordinates in degrees · Times in UTC</span></footer>
+<footer><span>NVCPP · Carl Dean Cline Sr.</span><span>Schedule coordinates in degrees · All times UTC</span></footer>
 <script type="application/json" id="embedded">null</script>
 <script>
 'use strict';
@@ -358,6 +377,73 @@ function geometry(){
   '<br>Schematic above · XY projection below · +X points away from the Sun.'+(lon!==null?' Earth heliocentric longitude ≈ '+lon.toFixed(2)+'° (J2000 ecliptic).':'')+'':
   'No usable spacecraft ephemerides in this snapshot. Positions and separation are unavailable. The viewing direction of each telescope requires separate pointing data.';
 }
+const attTime=v=>num(time(v))?new Date(time(v)).toISOString().replace('T',' ').slice(0,-1):'Unknown';
+const angleValue=(d,units=1)=>num(d)?(d*units).toFixed(units===1?6:4)+(units===1?'°':'″'):'—';
+function rotationPlot(w,m,width){
+ const samples=(Array.isArray(w.samples)?w.samples:[]).filter(s=>s&&num(time(s.time))&&num(s.relative_rotation_deg)&&s.relative_rotation_deg>=0).sort((a,b)=>time(a.time)-time(b.time));
+ if(!samples.length)return '<p class="small">No individual rotation samples to plot.</p>';
+ const units=samples.every(r=>r.relative_rotation_deg<1/60)?3600:1;
+ const suffix=units===1?'°':'″';
+ const start=time(w.requested_start),end=time(w.requested_end);
+ const t0=num(start)?start:time(samples[0].time),t1=num(end)?end:time(samples.at(-1).time);
+ const peak=samples.reduce((max,s)=>Math.max(max,s.relative_rotation_deg*units),0);
+ const W=Math.max(225,width),left=W<340?57:67,top=13,bottom=78,right=W-10;
+ const x=t=>left+(right-left)*(t-t0)/Math.max(t1-t0,1);
+ const y=v=>bottom-(bottom-top)*v*units/(peak||1);
+ const fmt=v=>v===0?'0':Number(v.toPrecision(3)).toString();
+ let body='';
+ for(const fraction of (peak?[0,.5,1]:[0])){
+  const value=peak*fraction,yy=y(value/units);
+  body+=line(left,yy,right,yy,'#2c3e4f')+txt(left-7,yy+4,fmt(value)+suffix,'#a8bbd0','end');
+ }
+ const kept=samples.filter(s=>time(s.time)>=t0&&time(s.time)<=t1);
+ const times=kept.map(s=>time(s.time)),dt=times.slice(1).map((t,i)=>t-times[i]).sort((a,b)=>a-b),step=dt[Math.floor((dt.length-1)/2)]||Infinity;
+ let path='',marks='';
+ kept.forEach((s,i)=>{
+  const xx=x(times[i]),yy=y(s.relative_rotation_deg),c=colors[m];
+  path+=(i===0||times[i]-times[i-1]>step*1.6?'M':'L')+xx.toFixed(2)+' '+yy.toFixed(2)+' ';
+  marks+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(kept.length>70?1.35:2.1)+'" fill="'+c+'"><title>'+attTime(s.time)+' UTC · '+angleValue(s.relative_rotation_deg,units)+'</title></circle>';
+ });
+ body+='<path d="'+path+'" fill="none" stroke="'+colors[m]+'" stroke-width="1.6" stroke-linejoin="round"/>'+marks;
+ body+=txt(left,97,'0 s')+txt((left+right)/2,97,'Elapsed time','#94aabe','middle')+txt(right,97,fmt((t1-t0)/1000)+' s','#a8bbd0','end');
+ return '<div class="chart">'+svg(W,102,body,names[m]+' relative rotation from the first sample, '+(units===1?'degrees':'arcseconds')+' over elapsed seconds')+'</div>';
+}
+function attitude(){
+ const a=snapshot?.attitude||{},hasWindows=['roman','jwst'].some(k=>Array.isArray(a[k])&&a[k].length);
+ $('attState').textContent=hasWindows?'Archived engineering · UTC':a.status==='unavailable'?'Unavailable':'No archive samples';
+ $('attNote').textContent=hasWindows?'Each trace measures rotation from its first sample. The angle between windows compares their first samples. Absolute pointing and roll remain unverified. These samples are independent of the week shown above.':snapshot?'This snapshot contains no measured attitude windows. The observing schedule alone cannot establish spacecraft orientation.':'Open a snapshot to inspect archived attitude samples.';
+ const grid=$('attGrid');
+ grid.hidden=!hasWindows;
+ if(!hasWindows){grid.innerHTML='';return}
+ const width=Math.max(225,(grid.clientWidth>800?(grid.clientWidth-16)/2:grid.clientWidth)-34);
+ grid.innerHTML=['Roman','JWST'].map(m=>{
+  const k=m.toLowerCase(),windows=Array.isArray(a[k])?a[k].filter(Boolean):[],cmp=a[k+'_relative_comparison'];
+  const usable=w=>w.status==='available'&&num(w.sample_count)&&w.sample_count>0;
+  const valid=windows.filter(usable);
+  const count=valid.reduce((n,w)=>n+w.sample_count,0);
+  let body='<article class="attPanel '+m+'"><div class="row">'+tag(m)+'<span class="small">'+(windows.length?count.toLocaleString()+' samples · '+valid.length+'/'+windows.length+' windows available':'No window requested')+'</span></div>';
+  if(valid.length>=2&&num(cmp?.degrees)&&num(time(cmp.first_time))&&num(time(cmp.last_time))){
+   body+='<div class="row" style="margin-top:10px"><strong class="attAngle">'+angleValue(cmp.degrees)+'</strong><span class="small">Relative orientation change</span></div><span class="attRange">'+attTime(cmp.first_time)+' → '+attTime(cmp.last_time)+' UTC</span>';
+  }else if(windows.length>1)body+='<p class="info">Comparison between windows unavailable.</p>';
+  for(const w of windows){
+   const age=w.sample_age_seconds_at_capture,late=num(age)&&age>=86400;
+   const ageLabel=!num(age)?'Age unknown':age<0?'Sample after capture':gap(age*1000)+' old at capture';
+   const bounds=attTime(w.requested_start)+' – '+attTime(w.requested_end);
+   body+='<div class="note"><div class="row"><strong class="stamp">'+bounds+' UTC</strong></div>';
+   if(!usable(w)){
+    body+='<p class="info late">Unavailable · '+esc(val(w.detail,'No valid samples in this window.'))+'</p></div>';
+    continue;
+   }
+   body+='<div class="row"><span class="small">'+w.sample_count.toLocaleString()+' samples</span><span class="small '+(late?'late':'')+'">'+(late?'Over 24h · ':'' )+ageLabel+'</span></div>';
+   body+=rotationPlot(w,m,width);
+   const scale=w.max_relative_rotation_deg<1/60?3600:1;
+   body+='<div class="row attStats"><span>Peak '+angleValue(w.max_relative_rotation_deg,scale)+'</span><span>End '+angleValue(w.end_relative_rotation_deg,scale)+'</span></div>';
+   const norms=Array.isArray(w.norm_range)&&w.norm_range.length===2&&w.norm_range.every(num)?w.norm_range.map(v=>v.toFixed(9)).join(' – '):'Unavailable';
+   body+='<details><summary>Sample times and quality</summary><div class="info">First · '+attTime(w.first_sample)+' UTC<br>Last · '+attTime(w.last_sample)+' UTC<br>Quaternion norm · '+norms+'<br>'+esc(val(w.frame_status,'Frame convention unverified.'))+(w.source?'<br>'+esc(w.source):'')+'</div></details></div>';
+  }
+  return body+'</article>';
+ }).join('');
+}
 function focus(){
  const box=$('focus');box.hidden=!selected.length;
  box.innerHTML=selected.length?'<div class="row"><h2>'+(selected.length===2?'Overlapping plans · '+separation(...selected).toFixed(5)+'°':'Selected observation')+'</h2><button id="clear">Clear</button></div>'+selected.map(o=>'<div class="note">'+tag(o.mission)+' &nbsp; <strong>'+label(o)+'</strong> · '+esc(val(o.instrument))+'<br>'+stamp(o.t,true)+' to '+stamp(o.u,true)+' UTC · '+coord(o)+'<br>Program '+esc(val(o.program_id))+' · '+esc(val(o.id))+' · '+esc(val(o.status,'Status unknown'))+' · '+link(o.url,val(o.source,'Source unavailable'))+'<br>'+link(o.coordinate_source,val(o.coordinate_kind,'Coordinate type unknown'))+(o.fidelity?' · Schedule fidelity '+esc(o.fidelity):'')+'</div>').join(''):'';
@@ -378,9 +464,16 @@ function sources(){
  const sources=Array.isArray(snapshot?.source_status)?snapshot.source_status.filter(Boolean):[];
  $('sources').innerHTML=sources.map(r=>'<div class="source"><div>'+link(r.url,val(r.source,'Source')+(r.mission?' · '+r.mission:''))+'</div><div class="mono">'+esc(val(r.status,'Unknown'))+'</div><div class="small">'+esc(val(r.detail,'No details supplied.'))+'</div></div>').join('')||'<p class="notice">No source status records supplied.</p>';
 }
+function scheduleDelta(){
+ const d=snapshot?.schedule_comparison;
+ const box=$('scheduleDelta');
+ if(!d||d.status!=='comparable'){box.textContent='';return}
+ box.textContent='Shared-window comparison: '+val(d.unchanged,'0')+' unchanged · '+val(d.modified,'0')+' modified · '+(Array.isArray(d.newly_returned)?d.newly_returned.length:0)+' newly returned · '+(Array.isArray(d.not_returned)?d.not_returned.length:0)+' not returned. Not a full-mission execution audit.';
+}
 function draw(){
+ scheduleDelta();
  week=rows.filter(sameWeek);
- alerts();timeline();findPairs();sky();geometry();focus();table();sources();
+ alerts();timeline();findPairs();sky();geometry();attitude();focus();table();sources();
 }
 function tick(){
  const t=now();$('clock').textContent=stamp(t,true).slice(11);$('todayLabel').textContent=stamp(t).slice(0,10);
@@ -433,7 +526,7 @@ document.addEventListener('click',e=>{
  if(selected.length)$('focus').scrollIntoView({block:'nearest'});
 });
 let timer;
-window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{timeline();sky();geometry()},120)});
+window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{timeline();sky();geometry();attitude()},120)});
 draw();tick();
 try{const d=JSON.parse($('embedded').textContent);if(d)accept(d,'embedded')}catch(e){fail(e)}
 if(web){poll();setInterval(poll,60000)}
@@ -441,3 +534,4 @@ setInterval(tick,1000);
 </script>
 </body>
 </html>
+
