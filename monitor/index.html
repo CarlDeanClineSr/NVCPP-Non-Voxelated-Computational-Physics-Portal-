@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Roman &amp; Webb • NVCPP Observatory Watch</title>
+<style>
+:root{--bg:#080e16;--panel:#101924;--edge:#263445;--ink:#ecf3fa;--muted:#a3b4c5;--faint:#879cae;--r:#5bdfcd;--w:#ffbf70;--blue:#91bbf9;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{padding:0 4vw 32px;font-variant-numeric:tabular-nums;line-height:1.45}
+main,header,footer{max-width:1410px;margin:auto}
+header,footer,.row,.tools,.legend,.legend span,.brand,.clock,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{padding:25px 0 22px}
+.brand{gap:14px}
+.brand svg{width:46px;height:46px}
+h1{font-size:clamp(23px,2vw,30px);font-weight:600;letter-spacing:-.8px;line-height:1.25}
+h2{font-size:17px;letter-spacing:-.25px;font-weight:600}
+.kicker,.eyebrow,.dayline,th{font:600 11px/1.45 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:1.3px}
+.kicker{color:var(--r);margin-bottom:4px}
+.clock{gap:9px}
+#clock{font:500 22px/1 var(--mono);letter-spacing:-.6px}
+#todayLabel{color:var(--muted);font:13px var(--mono)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;background:#172332;border:1px solid #35485b;border-radius:7px;font-size:13px;min-height:34px;padding:6px 12px;white-space:nowrap}
+button:hover,select:hover{background:#223549;border-color:#5a7893}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,svg [tabindex]:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+button.primary{color:#061814;background:var(--r);border-color:var(--r);font-weight:650}
+button.primary:hover{background:#92ebde}
+a{color:var(--blue);text-underline-offset:3px}
+.actions{gap:7px}
+.tools{gap:18px}
+#stateBar{border-block:1px solid var(--edge);padding:11px 0;gap:8px 20px;justify-content:flex-start;font-size:13px;color:var(--muted)}
+#stateBar>span:first-child{font-family:var(--mono);font-size:12px;color:var(--r)}
+#stateBar>span.warn{color:var(--w)}
+#stateBar>span:last-child{margin-left:auto}
+#alerts{margin-top:14px;padding:11px 14px;border-radius:8px;background:#33291a;border:1px solid #594632;color:#ffe0b5;font-size:13px;overflow-wrap:anywhere}
+#alerts:empty{display:none}
+#alerts p+p{margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+main{display:grid;gap:16px;margin-top:20px}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:12px;min-width:0;overflow:hidden}
+.pad{padding:18px 21px}
+.mission{position:relative;isolation:isolate;padding:18px 21px;min-height:141px}
+.mission:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--mission)}
+.mission:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,color-mix(in srgb,var(--mission) 6%,transparent),transparent 59%)}
+.Roman{--mission:var(--r)}
+.JWST{--mission:var(--w)}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--mission);font-weight:600;font-size:14px}
+.dot{background:var(--mission);display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.JWST .dot{border-radius:1px;transform:rotate(45deg);width:7px;height:7px}
+.target{font-size:clamp(19px,1.5vw,24px);line-height:1.3;font-weight:600;letter-spacing:-.35px;margin:9px 0;overflow-wrap:anywhere}
+.tick{font:13px var(--mono);color:var(--mission)}
+.small,.notice,footer{font-size:13px;color:var(--muted);line-height:1.55}
+.mono,td.time{font-family:var(--mono)}
+.notice{margin-top:6px}
+.info{font-size:13px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.nums{font:14px var(--mono);color:var(--ink)}
+.legend{gap:17px}
+.legend>span{gap:6px;font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.controls button{min-width:35px;padding:5px 9px}
+.controls button[aria-pressed=true]{color:var(--r);border-color:#39766f;background:#173532}
+#period{margin-top:3px}
+.chart{margin:10px 0 0}
+.chart>svg{display:block;width:100%;overflow:visible;font-family:var(--mono);font-size:11px}
+svg [data-k],svg [data-week]{cursor:pointer}
+svg [data-k]:hover{stroke:#fff;stroke-width:2}
+.chartGrid .panel{display:flex;flex-direction:column}
+#sky,#space{flex:1}
+.note{border-top:1px solid var(--edge);padding-top:11px;margin-top:11px;font-size:13px;line-height:1.55;overflow-wrap:anywhere;color:var(--muted)}
+.note strong{color:var(--ink);font-weight:600}
+#focus{overflow-wrap:anywhere}
+#focus button{padding:0;min-height:0;border:0;background:transparent;color:var(--blue);white-space:normal}
+#tableContainer{overflow-x:auto;min-height:70px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+th{font-size:11px;font-weight:500;letter-spacing:.85px}
+td,th{border-bottom:1px solid var(--edge);padding:11px 13px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{padding-left:21px}
+td:last-child,th:last-child{padding-right:21px}
+td.time{white-space:nowrap;font-size:12px}
+td button{padding:0;min-height:0;text-align:left;border:0;background:transparent;color:var(--blue);white-space:normal;overflow-wrap:anywhere}
+td button:hover,#focus button:hover{background:transparent;text-decoration:underline}
+tr.picked{background:#1b2d40}
+th{background:#0d1621}
+td .small{font-size:12px}
+td .tag{font-size:13px}
+#pagination{border-top:1px solid var(--edge);padding:11px 21px}
+#sources{border-top:1px solid var(--edge);margin-top:12px}
+.source{display:grid;grid-template-columns:minmax(142px,1fr) minmax(100px,.65fr) 3fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere;font-size:13px}
+.source:last-child{border-bottom:0}
+.source .mono{color:var(--muted);font-size:12px}
+summary{cursor:pointer;font-weight:600}
+footer{padding:19px 0;color:var(--faint)}
+.empty{padding:20px;color:var(--muted);font-size:14px}
+.stamp{color:var(--ink)}
+#pairs{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+#pairs button{white-space:normal}
+#attGrid{margin-top:14px}
+.attPanel{background:#0c1520;border-radius:9px;padding:14px 16px;border:1px solid var(--edge);min-width:0;overflow-wrap:anywhere}
+.attAngle{font:500 22px/1.3 var(--mono);color:var(--mission);letter-spacing:-.6px}
+.attPanel .note{margin-top:12px;padding-top:12px}
+.attPanel .stamp,.attRange{font:12px/1.6 var(--mono)}
+.attRange{display:block;margin-top:7px;color:#bdccdd}
+.attPanel .chart{margin-top:5px}
+.attStats{font:12px/1.6 var(--mono);margin-top:4px}
+.attPanel .small{font-size:12px}
+.attPanel .late{color:var(--w)}
+.attPanel details{margin-top:9px}
+.attPanel summary{font-size:12px;font-weight:500;color:var(--blue)}
+.attPanel .stamp,.attStats{white-space:normal}
+@media(max-width:600px){.attPanel{padding:12px}.attPanel .stamp,.attRange{font-size:11px}}
+[hidden]{display:none!important}
+@media (max-width:930px){body{padding-inline:18px}.chartGrid{grid-template-columns:1fr}.source{grid-template-columns:1fr 1fr}.source div:last-child{grid-column:1/-1}.grid,main{gap:12px}#stateBar>span:last-child{margin-left:0}.pad,.mission{padding:15px 16px}}
+@media (max-width:640px){body{padding-inline:12px}header{padding:17px 0 13px}.brand svg{width:37px;height:37px}.brand{gap:10px}.tools{width:100%;justify-content:space-between;gap:10px}.clock{gap:6px;flex-wrap:wrap}#clock{font-size:17px}#todayLabel{font-size:11px}.grid{grid-template-columns:1fr}.mission{min-height:0}.pad,.mission{padding:14px}.target{margin:6px 0}.info,.notice,.small{font-size:12px}.row{gap:6px}.actions{gap:5px}button,select{padding-inline:8px}.legend{gap:12px}.tag{font-size:13px}.source{grid-template-columns:1fr}.source div:last-child{grid-column:auto}#stateBar{font-size:12px;gap:4px 12px}.chart>svg{font-size:10px}td:first-child,th:first-child{padding-left:14px}#pagination{padding-inline:14px}td,th{padding:10px 8px}main{margin-top:13px}#tableContainer table,#tableContainer tbody{display:block}#tableContainer thead{display:none}#tableContainer tr{display:grid;grid-template-columns:1fr auto;gap:5px 8px;padding:12px 14px;border-top:1px solid var(--edge)}#tableContainer td{padding:0;border:0}#tableContainer td:nth-child(2){grid-area:1/2}#tableContainer td:nth-child(3){grid-column:1/-1;font-size:14px}#tableContainer td:nth-child(3) button{font-size:14px}#tableContainer td:nth-child(5){text-align:right}#tableContainer td:nth-child(6){grid-column:1/-1}.kicker{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 54 54" aria-hidden="true" fill="none">
+<circle cx="27" cy="27" r="20" stroke="#35556a" stroke-width="1.5"/>
+<ellipse cx="27" cy="27" rx="26" ry="10" transform="rotate(-36 27 27)" stroke="#5bdfcd" stroke-width="1.65"/>
+<path d="M26 13L28 24L39 26L28 28L26 39L24 28L13 26L24 24Z" fill="#e4eef8"/>
+<circle cx="43" cy="13" r="3.8" fill="#ffbf70" stroke="#101924" stroke-width="1.5"/>
+</svg>
+<div><div class="kicker">NVCPP / Observatory watch</div><h1>Roman &amp; Webb</h1></div>
+</div>
+<div class="tools">
+<div class="clock"><span id="todayLabel"></span><span id="clock"></span><span class="eyebrow">UTC</span></div>
+<div class="actions"><button id="reload">Refresh</button><button class="primary" id="choose">Open JSON</button><input id="file" hidden type="file" accept=".json,application/json"></div>
+</div>
+</header>
+<div style="max-width:1410px;margin:auto">
+<div id="stateBar" class="row"><span id="fresh">Awaiting snapshot</span><span id="capture"></span><span id="mode"></span></div>
+<div id="alerts" role="status"></div>
+</div>
+<main>
+<div id="cards" class="grid"></div>
+<section class="panel pad">
+<div class="row">
+<div><h2>Observation schedule</h2><p class="small" id="period"></p></div>
+<div class="controls"><button id="prev" aria-label="Previous seven days">←</button><button id="now">Today</button><button id="base">Baseline</button><button id="next" aria-label="Next seven days">→</button></div>
+</div>
+<div id="timeline" class="chart"></div>
+<div class="row"><div class="legend"><span>━ Timed interval</span><span>◆ Start only</span><span>│ Current UTC</span></div><span class="small" id="totals"></span></div>
+<p class="notice" id="scheduleDelta"></p><p class="notice">Schedule times describe plans. A gap means this snapshot has no matching entry. Execution and telescope pointing remain unverified.</p>
+</section>
+<div class="grid chartGrid">
+<section class="panel pad">
+<div class="row"><h2>Planned targets on the sky</h2><div class="legend"><span class="Roman"><i class="dot"></i>Roman</span><span class="JWST"><i class="dot"></i>Webb</span></div></div>
+<div class="info" id="skyInfo"></div>
+<div class="chart" id="sky"></div>
+<div class="note" id="overlap"></div>
+<div id="pairs"></div>
+</section>
+<section class="panel pad">
+<div class="row"><h2>Spacecraft positions</h2><span class="eyebrow" id="geoMode"></span></div>
+<div class="info" id="frame"></div>
+<div class="chart" id="space"></div>
+<div class="note" id="geoDetail"></div>
+</section>
+</div>
+<section class="panel pad" aria-labelledby="attTitle">
+<div class="row"><h2 id="attTitle">Measured spacecraft attitude</h2><span class="eyebrow" id="attState">Archive</span></div>
+<p class="info" id="attNote"></p>
+<div class="grid chartGrid" id="attGrid"></div>
+</section>
+<section class="panel">
+<div class="row pad"><div><h2 id="listTitle">Upcoming observations</h2><p class="info" id="listInfo"></p></div>
+<div class="controls">
+<select aria-label="Observation time range" id="range"><option value="next">Upcoming</option><option value="week">Shown week</option><option value="all">All entries</option></select>
+<select aria-label="Mission" id="mission"><option value="both">Both missions</option><option value="Roman">Roman</option><option value="JWST">Webb (JWST)</option></select>
+</div></div>
+<div id="focus" class="pad" hidden></div>
+<div id="tableContainer"></div>
+<div class="row" id="pagination"><span class="small" id="summary"></span><div class="controls"><button id="back">Previous</button><button id="more">Next</button></div></div>
+</section>
+<details open class="panel pad"><summary>Sources and coverage</summary><div id="sources"></div><p class="notice">JPL ephemerides give calculated positions. Attitude windows show archived engineering measurements. No live telemetry is displayed. The UTC clock uses this device. Schedule updates depend on the snapshot producer. Opening a local file pauses polling. Source links open separately.</p></details>
+</main>
+<footer><span>NVCPP · Carl Dean Cline Sr.</span><span>Schedule coordinates in degrees · All times UTC</span></footer>
+<script type="application/json" id="embedded">null</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), DAY=86400000, now=()=>Date.now(), midnight=t=>Math.floor(t/DAY)*DAY;
+const web=/^https?:$/.test(location.protocol), names={Roman:'Roman',JWST:'Webb'}, colors={Roman:'#5bdfcd',JWST:'#ffbf70'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=(v,fallback='—')=>v===null||v===undefined||String(v).trim()===''?fallback:String(v);
+const num=v=>typeof v==='number'&&Number.isFinite(v);
+const time=v=>typeof v==='string'&&v.trim()?Date.parse(v.trim().replace(/^(\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?)$/,'$1Z')):NaN;
+const stamp=(t,secs=false)=>num(t)?new Date(t).toISOString().slice(0,secs?19:16).replace('T',' '):'Unknown';
+const dayLabel=t=>new Date(t).toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
+const gap=ms=>{const s=Math.floor(Math.abs(ms)/1000),m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);return d?d+'d '+h%24+'h':h?h+'h '+m%60+'m':m?m+'m '+s%60+'s':s+'s'};
+const label=o=>esc(val(o.target,val(o.id,'Unnamed target')));
+const tag=m=>'<span class="tag '+m+'"><i class="dot"></i>'+names[m]+'</span>';
+const link=(u,s)=>{try{const a=new URL(u);if(/^https?:$/.test(a.protocol))return '<a href="'+esc(a.href)+'" target="_blank" rel="noopener noreferrer">'+esc(s)+'</a>'}catch{}return esc(s)};
+const skyCoord=o=>num(o.ra_deg)&&o.ra_deg>=0&&o.ra_deg<=360&&num(o.dec_deg)&&Math.abs(o.dec_deg)<=90;
+const coord=o=>skyCoord(o)?o.ra_deg.toFixed(4)+'°, '+o.dec_deg.toFixed(4)+'°':'Coordinates unavailable';
+const svg=(w,h,body,desc)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(desc)+'">'+body+'</svg>';
+const txt=(x,y,t,c='#a3b4c5',anchor='start',extras='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'" '+extras+'>'+esc(t)+'</text>';
+const line=(x,y,x2,y2,c='#2b3b4d',extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+extra+'/>';
+let snapshot=null,rows=[],week=[],weekStart=midnight(now()),page=0,mode='waiting',issue='',origin='',selected=[],matched=[],generation=0,tickKey='',pageSize=10,busy=false;
+function validate(d){
+ if(!d||d.schema_version!==1||!Array.isArray(d.observations))throw Error('Expected a version 1 snapshot with an observations array.');
+ return d;
+}
+function accept(d,which,filename=''){
+ validate(d);
+ const first=!snapshot,changedSource=mode!==which;
+ const all=d.observations.filter(o=>o&&typeof o==='object'&&['Roman','JWST'].includes(o.mission));
+ rows=all.map((o,k)=>{let t=time(o.start),u=time(o.end);return {...o,k,t,u:num(t)&&u>t?u:NaN}});
+ rows.sort((a,b)=>(num(a.t)?a.t:Infinity)-(num(b.t)?b.t:Infinity));
+ if(first||changedSource||which==='file'){
+  page=0;
+  weekStart=midnight(now());
+  if(rows.length&&!rows.some(o=>o.t>=weekStart&&o.t<weekStart+7*DAY)&&num(rows[0].t)){
+   const base=time(d.baseline);
+   weekStart=midnight(num(base)&&rows.some(o=>o.t>=base&&o.t<base+7*DAY)?base:rows[0].t);
+   $('range').value='week';
+  }else $('range').value='next';
+ }
+ const keep=selected.map(i=>rows.find(o=>o.mission===i.mission&&o.id===i.id&&o.start===i.start)).filter(Boolean);
+ selected=which==='file'||(keep.length===2&&!keep.every(skyCoord))?[]:keep;
+ snapshot=d;mode=which;origin=filename;issue='';tickKey='';draw();tick();
+}
+function status(t){
+ const captured=time(snapshot?.captured_at),age=t-captured;
+ let msg='No snapshot',warning=true;
+ if(snapshot){
+  if(!num(captured))msg='Snapshot time unknown';
+  else if(age< -60000)msg='Snapshot time is ahead of device';
+  else {warning=age>DAY;msg=(warning?'Over 24h old · ':'Snapshot age · ')+gap(Math.max(0,age))}
+ }
+ $('fresh').textContent=msg;
+ $('fresh').className=warning?'warn':'';
+ $('capture').textContent=num(captured)?'Captured '+stamp(captured,true)+' UTC':'';
+ $('mode').textContent=mode==='file'?'Local file · '+origin:!web?'Offline · Open a JSON snapshot':mode==='embedded'?'Embedded snapshot · Checks every 60s':'Checks snapshot.json every 60s';
+ $('reload').hidden=!web;$('reload').textContent=mode==='file'?'Resume polling':'Refresh';
+}
+function alerts(){
+ const list=[];
+ if(issue)list.push(issue);
+ if(!snapshot&&!web&&!issue)list.push('Choose a snapshot.json file to display the observing plan and its sources.');
+ if(Array.isArray(snapshot?.alerts))for(const a of snapshot.alerts){if(a)list.push([a.severity,a.type,a.detail].filter(Boolean).join(' · '))}
+ if(snapshot&&rows.length!==snapshot.observations.length)list.push('Omitted '+(snapshot.observations.length-rows.length)+' rows with unsupported missions or missing fields.');
+ $('alerts').innerHTML=list.map(s=>'<p>'+esc(s)+'</p>').join('');
+}
+function cards(t){
+ $('cards').innerHTML=['Roman','JWST'].map(m=>{
+  const data=rows.filter(o=>o.mission===m),active=data.filter(o=>o.t<=t&&o.u>t),o=active[0]||data.find(r=>r.t>t);
+  const message=!snapshot?'Waiting for data':data.length?'No upcoming entry':'No schedule entries';
+  let title=active.length?'Planned now'+(active.length>1?' · '+active.length+' entries':''):'Next planned';
+  return '<section class="panel mission '+m+'"><div class="row">'+tag(m)+(m==='Roman'&&data.length&&data.every(r=>String(r.program_id)==='1400')?'<span class="small">Program 1400 only</span>':'')+'<span class="eyebrow">'+(o?title:'Schedule')+'</span></div><div class="target">'+(o?label(o):message)+'</div>'+
+  (o?'<div class="row"><span class="small">'+esc(val(o.instrument,'Instrument unknown'))+' · '+stamp(o.t)+' UTC</span><span class="tick">'+(active.length?'Ends in '+gap(o.u-t):'Starts in '+gap(o.t-t))+'</span></div>':'<div class="small">'+(data.length?'Check all entries and the source coverage below.':'No current target can be inferred.')+'</div>')+'</section>';
+ }).join('');
+}
+const sameWeek=o=>num(o.t)&&o.t<weekStart+7*DAY&&(num(o.u)?o.u>weekStart:o.t>=weekStart);
+function timeline(){
+ const w=Math.max(254,$('timeline').clientWidth),h=135,left=w<400?45:60,right=w-5,span=right-left,x=t=>left+span*(t-weekStart)/(7*DAY);
+ let s='';
+ for(let d=0;d<=7;d++){
+  const v=weekStart+d*DAY;
+  s+=line(x(v),24,x(v),124);
+  if(d<7)s+=txt(x(v+DAY/2),14,w<490?String(new Date(v).getUTCDate()):dayLabel(v),'#b3c3d0','middle');
+ }
+ for(const [m,y] of [['Roman',50],['JWST',98]]){
+  s+=txt(0,y+4,names[m],colors[m]);
+  s+='<rect x="'+left+'" y="'+(y-13)+'" width="'+span+'" height="26" rx="4" fill="#203042" fill-opacity=".58"/>';
+  const list=week.filter(o=>o.mission===m);
+  if(!list.length)s+=txt(left+span/2,y+4,'No entries in this range','#97a9bd','middle');
+  for(const o of list){
+   const x1=Math.max(left,x(o.t)),x2=num(o.u)?Math.min(right,x(o.u)):x1,sel=selected.includes(o);
+   s+='<g data-k="'+o.k+'" fill="'+colors[m]+'" opacity="'+(sel?1:.84)+'" '+(sel?'stroke="white" stroke-width="2"':'')+'><title>'+label(o)+' · '+stamp(o.t,true)+' UTC'+(num(o.u)?' – '+stamp(o.u,true):' · End unknown')+'</title>';
+   if(num(o.u))s+='<rect x="'+x1+'" y="'+(y-11)+'" width="'+Math.max(1.6,x2-x1)+'" height="22" rx="1.5"/>';
+   else s+='<path d="M'+x1+' '+(y-7)+'l4 7 -4 7 -4 -7Z"/>';
+   s+='</g>';
+  }
+ }
+ s+='<g id="nowLine" visibility="hidden" pointer-events="none">'+line(0,23,0,125,'#f1f6fc')+'<path d="M-4 22H4L0 28Z" fill="#f1f6fc"/></g>';
+ $('timeline').innerHTML=svg(w,h,s,'Seven-day UTC schedule. Select a bar to inspect its published details below.');
+ $('timeline').dataset.left=left;$('timeline').dataset.span=span;
+ $('period').textContent=stamp(weekStart).slice(0,10)+' – '+stamp(weekStart+6*DAY).slice(0,10)+' UTC';
+ $('totals').textContent=week.length.toLocaleString()+' entries · '+week.filter(o=>num(o.u)).length.toLocaleString()+' with durations';
+ $('base').disabled=!num(time(snapshot?.baseline));moveLine(now());
+}
+function moveLine(t){
+ const cursor=$('nowLine');if(!cursor)return;
+ const f=(t-weekStart)/(7*DAY),data=$('timeline').dataset;
+ cursor.setAttribute('visibility',f>=0&&f<1?'visible':'hidden');
+ cursor.setAttribute('transform','translate('+(Number(data.left)+Number(data.span)*f)+' 0)');
+}
+function separation(a,b){
+ const rad=Math.PI/180,half=Math.sin((a.dec_deg-b.dec_deg)*rad/2)**2+Math.cos(a.dec_deg*rad)*Math.cos(b.dec_deg*rad)*Math.sin((a.ra_deg-b.ra_deg)*rad/2)**2;
+ return 2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,half))))/rad;
+}
+function findPairs(){
+ matched=[];let total=0,withSky=0;
+ const active={Roman:[],JWST:[]};
+ for(const o of week){
+  if(!num(o.u))continue;
+  const other=o.mission==='Roman'?'JWST':'Roman';
+  active[other]=active[other].filter(b=>b.u>o.t);
+  for(const b of active[other]){
+   total++;
+   if(!skyCoord(o)||!skyCoord(b))continue;
+   withSky++;
+   const angle=separation(o,b);
+   if(matched.length===3&&angle>=matched[2].angle)continue;
+   matched.push({a:o,b,angle});matched.sort((p,q)=>p.angle-q.angle);
+   if(matched.length>3)matched.length=3;
+  }
+  active[o.mission].push(o);
+ }
+ const fmt=a=>a<1/60?(a*3600).toFixed(2)+'″':a<1?(a*60).toFixed(2)+'′':a.toFixed(3)+'°';
+ const best=matched[0];
+ $('overlap').innerHTML=(best?'<strong>Smallest available angle · '+fmt(best.angle)+'</strong><br>'+label(best.a)+' / '+label(best.b)+'<br>':'')+
+ (total?withSky.toLocaleString()+' of '+total.toLocaleString()+' overlapping plan pairs have both coordinates.':'No overlapping intervals found for the two missions in this week.')+' Entries with unknown end times are excluded. Angles compare available schedule coordinates. Roman survey centers are approximate.';
+ $('pairs').innerHTML=matched.map((p,i)=>'<button data-pair="'+i+'" title="Inspect the two scheduled targets">'+('Pair '+(i+1)+' · ')+fmt(p.angle)+'</button>').join(' ');
+}
+function sky(){
+ const w=Math.max(252,$('sky').clientWidth),h=Math.max(177,Math.min(248,w*.44)),a=33,b=w-12,c=16,d=h-24;
+ const X=ra=>a+(b-a)*(360-ra)/360,Y=dec=>c+(d-c)*(90-dec)/180;
+ let s='<rect x="'+a+'" y="'+c+'" width="'+(b-a)+'" height="'+(d-c)+'" fill="#0b131e" rx="4"/>';
+ for(let ra=0;ra<=360;ra+=w<420?90:60){s+=line(X(ra),c,X(ra),d)+txt(X(ra),d+16,ra+'°','#9caec1','middle')}
+ for(let dec=-90;dec<=90;dec+=45){s+=line(a,Y(dec),b,Y(dec),dec===0?'#496274':'#2b3b4d')+txt(a-5,Y(dec)+4,dec+'°','#9caec1','end')}
+ const known=week.filter(skyCoord);
+ for(const o of known){
+  const x=X(o.ra_deg),y=Y(o.dec_deg);
+  s+='<g data-k="'+o.k+'" fill="'+colors[o.mission]+'" fill-opacity=".83" stroke="#0a151d" stroke-width=".6"><title>'+names[o.mission]+' · '+label(o)+' · '+coord(o)+'</title>';
+  s+=(o.mission==='Roman'?'<circle cx="'+x+'" cy="'+y+'" r="4"/>':'<path d="M'+x+' '+(y-5)+'l5 5 -5 5 -5 -5Z"/>')+'</g>';
+ }
+ for(const o of selected.length?selected:matched[0]?[matched[0].a,matched[0].b]:[]){
+  if(known.includes(o))s+='<circle cx="'+X(o.ra_deg)+'" cy="'+Y(o.dec_deg)+'" r="8" fill="none" stroke="'+colors[o.mission]+'" stroke-width="1.5" pointer-events="none"/>';
+ }
+ if(!known.length)s+=txt((a+b)/2,(c+d)/2+4,'No coordinates in this week','#bac8d3','middle');
+ $('sky').innerHTML=svg(w,h,s,'Planned targets in right ascension and declination. RA increases toward the left.');
+ $('skyInfo').textContent=known.length+' of '+week.length+' entries mapped · RA increases left · Dec increases up';
+}
+function geometry(){
+ const g=snapshot?.geometry||{},pos=g.positions||{},w=Math.max(252,$('space').clientWidth),h=Math.max(177,Math.min(248,w*.44)),xyz=v=>Array.isArray(v)&&v.length===3&&v.every(num);
+ const actual=g.mode==='horizons'&&num(time(g.as_of)),points=['L2','Roman','JWST'].filter(m=>actual&&xyz(pos[m])),live=points.filter(m=>m!=='L2');
+ const map=live.length>0,y=map?28:h*.46;
+ const sun=g.states_icrf?.Sun?.position,eps=23.4392911*Math.PI/180;
+ const lon=xyz(sun)?(Math.atan2(-sun[1]*Math.cos(eps)-sun[2]*Math.sin(eps),-sun[0])*180/Math.PI+360)%360:null;
+ const marks=[['Sun',w*.13,14,'#ffbe61'],['Earth',w*.50,8,'#8ebef7'],['L2',w*.86,4,'#cedbec']];
+ let s=line(w*.13,y,w*.86,y,'#63778d','stroke-dasharray="4 5"');
+ for(const [tag,x,r,color] of marks)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r+5)+'" fill="'+color+'" opacity=".10"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'+txt(x,y+31,tag,color,'middle');
+ if(map){
+  const xs=points.map(m=>pos[m][0]),ys=points.map(m=>pos[m][1]);
+  const cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
+  const scale=Math.max(1,(Math.max(...xs)-Math.min(...xs))/(w-112),(Math.max(...ys)-Math.min(...ys))/(h-111));
+  const X=v=>w/2+(v-cx)/scale,Y=v=>(h+63)/2-(v-cy)/scale;
+  s+='<rect x="1" y="70" width="'+(w-2)+'" height="'+(h-71)+'" rx="5" fill="#0b131e" stroke="#2b3b4d"/>';
+  s+=txt(10,85,'XY · +Y ↑  +X →','#8ba4be');
+  for(const m of points){
+   const v=pos[m],x=X(v[0]),yy=Y(v[1]),color=colors[m]||'#a8bdd4';
+   s+=line(x,71,x,h-1,'#243648','stroke-dasharray="2 3"')+line(1,yy,w-2,yy,'#243648','stroke-dasharray="2 3"');
+   const dx=m==='JWST'?-9:9,dy=m==='L2'?-9:4;
+   s+='<circle cx="'+x+'" cy="'+yy+'" r="'+(m==='L2'?7:4)+'" fill="'+(m==='L2'?'none':color)+'" stroke="'+color+'"><title>'+m+' · '+v.join(', ')+' km</title></circle>';
+   s+=txt(x+dx,yy+dy,names[m]||m,color,dx>0?'start':'end');
+  }
+ }else s+=txt(w/2,h-15,'Sun–Earth–L2 schematic · not to scale','#859db4','middle');
+ $('geoMode').textContent=map?'JPL Horizons':'Schematic';
+ $('frame').textContent=map?'Calculated or predicted positions · '+stamp(time(g.as_of),true)+' UTC':'Reference geometry only · No spacecraft location implied';
+ $('space').innerHTML=svg(w,h,s,'Sun, Earth, and L2 schematic'+(map?' with a separate XY projection below.':' without ephemerides.'));
+ const fmt=v=>Math.round(v).toLocaleString('en-US');
+ const dist=live.length===2?Math.hypot(...pos.JWST.map((n,i)=>n-pos.Roman[i])):null;
+ $('geoDetail').innerHTML=map?
+  (dist!==null?'<strong>3D separation · '+fmt(dist*0.621371192)+' mi / '+fmt(dist)+' km</strong><br>':'<strong>Only one spacecraft position available</strong><br>')+
+  esc(val(g.frame,'Coordinate frame unspecified'))+' · Coordinates X, Y, Z<br>'+
+  points.map(m=>'<span class="mono">'+(names[m]||m)+' '+pos[m].map(fmt).join(', ')+'</span>').join('<br>')+
+  '<br>Schematic above · XY projection below · +X points away from the Sun.'+(lon!==null?' Earth heliocentric longitude ≈ '+lon.toFixed(2)+'° (J2000 ecliptic).':'')+'':
+  'No usable spacecraft ephemerides in this snapshot. Positions and separation are unavailable. The viewing direction of each telescope requires separate pointing data.';
+}
+const attTime=v=>num(time(v))?new Date(time(v)).toISOString().replace('T',' ').slice(0,-1):'Unknown';
+const angleValue=(d,units=1)=>num(d)?(d*units).toFixed(units===1?6:4)+(units===1?'°':'″'):'—';
+function rotationPlot(w,m,width){
+ const samples=(Array.isArray(w.samples)?w.samples:[]).filter(s=>s&&num(time(s.time))&&num(s.relative_rotation_deg)&&s.relative_rotation_deg>=0).sort((a,b)=>time(a.time)-time(b.time));
+ if(!samples.length)return '<p class="small">No individual rotation samples to plot.</p>';
+ const units=samples.every(r=>r.relative_rotation_deg<1/60)?3600:1;
+ const suffix=units===1?'°':'″';
+ const start=time(w.requested_start),end=time(w.requested_end);
+ const t0=num(start)?start:time(samples[0].time),t1=num(end)?end:time(samples.at(-1).time);
+ const peak=samples.reduce((max,s)=>Math.max(max,s.relative_rotation_deg*units),0);
+ const W=Math.max(225,width),left=W<340?57:67,top=13,bottom=78,right=W-10;
+ const x=t=>left+(right-left)*(t-t0)/Math.max(t1-t0,1);
+ const y=v=>bottom-(bottom-top)*v*units/(peak||1);
+ const fmt=v=>v===0?'0':Number(v.toPrecision(3)).toString();
+ let body='';
+ for(const fraction of (peak?[0,.5,1]:[0])){
+  const value=peak*fraction,yy=y(value/units);
+  body+=line(left,yy,right,yy,'#2c3e4f')+txt(left-7,yy+4,fmt(value)+suffix,'#a8bbd0','end');
+ }
+ const kept=samples.filter(s=>time(s.time)>=t0&&time(s.time)<=t1);
+ const times=kept.map(s=>time(s.time)),dt=times.slice(1).map((t,i)=>t-times[i]).sort((a,b)=>a-b),step=dt[Math.floor((dt.length-1)/2)]||Infinity;
+ let path='',marks='';
+ kept.forEach((s,i)=>{
+  const xx=x(times[i]),yy=y(s.relative_rotation_deg),c=colors[m];
+  path+=(i===0||times[i]-times[i-1]>step*1.6?'M':'L')+xx.toFixed(2)+' '+yy.toFixed(2)+' ';
+  marks+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(kept.length>70?1.35:2.1)+'" fill="'+c+'"><title>'+attTime(s.time)+' UTC · '+angleValue(s.relative_rotation_deg,units)+'</title></circle>';
+ });
+ body+='<path d="'+path+'" fill="none" stroke="'+colors[m]+'" stroke-width="1.6" stroke-linejoin="round"/>'+marks;
+ body+=txt(left,97,'0 s')+txt((left+right)/2,97,'Elapsed time','#94aabe','middle')+txt(right,97,fmt((t1-t0)/1000)+' s','#a8bbd0','end');
+ return '<div class="chart">'+svg(W,102,body,names[m]+' relative rotation from the first sample, '+(units===1?'degrees':'arcseconds')+' over elapsed seconds')+'</div>';
+}
+function attitude(){
+ const a=snapshot?.attitude||{},hasWindows=['roman','jwst'].some(k=>Array.isArray(a[k])&&a[k].length);
+ $('attState').textContent=hasWindows?'Archived engineering · UTC':a.status==='unavailable'?'Unavailable':'No archive samples';
+ $('attNote').textContent=hasWindows?'Each trace measures rotation from its first sample. The angle between windows compares their first samples. Absolute pointing and roll remain unverified. These samples are independent of the week shown above.':snapshot?'This snapshot contains no measured attitude windows. The observing schedule alone cannot establish spacecraft orientation.':'Open a snapshot to inspect archived attitude samples.';
+ const grid=$('attGrid');
+ grid.hidden=!hasWindows;
+ if(!hasWindows){grid.innerHTML='';return}
+ const width=Math.max(225,(grid.clientWidth>800?(grid.clientWidth-16)/2:grid.clientWidth)-34);
+ grid.innerHTML=['Roman','JWST'].map(m=>{
+  const k=m.toLowerCase(),windows=Array.isArray(a[k])?a[k].filter(Boolean):[],cmp=a[k+'_relative_comparison'];
+  const usable=w=>w.status==='available'&&num(w.sample_count)&&w.sample_count>0;
+  const valid=windows.filter(usable);
+  const count=valid.reduce((n,w)=>n+w.sample_count,0);
+  let body='<article class="attPanel '+m+'"><div class="row">'+tag(m)+'<span class="small">'+(windows.length?count.toLocaleString()+' samples · '+valid.length+'/'+windows.length+' windows available':'No window requested')+'</span></div>';
+  if(valid.length>=2&&num(cmp?.degrees)&&num(time(cmp.first_time))&&num(time(cmp.last_time))){
+   body+='<div class="row" style="margin-top:10px"><strong class="attAngle">'+angleValue(cmp.degrees)+'</strong><span class="small">Relative orientation change</span></div><span class="attRange">'+attTime(cmp.first_time)+' → '+attTime(cmp.last_time)+' UTC</span>';
+  }else if(windows.length>1)body+='<p class="info">Comparison between windows unavailable.</p>';
+  for(const w of windows){
+   const age=w.sample_age_seconds_at_capture,late=num(age)&&age>=86400;
+   const ageLabel=!num(age)?'Age unknown':age<0?'Sample after capture':gap(age*1000)+' old at capture';
+   const bounds=attTime(w.requested_start)+' – '+attTime(w.requested_end);
+   body+='<div class="note"><div class="row"><strong class="stamp">'+bounds+' UTC</strong></div>';
+   if(!usable(w)){
+    body+='<p class="info late">Unavailable · '+esc(val(w.detail,'No valid samples in this window.'))+'</p></div>';
+    continue;
+   }
+   body+='<div class="row"><span class="small">'+w.sample_count.toLocaleString()+' samples</span><span class="small '+(late?'late':'')+'">'+(late?'Over 24h · ':'' )+ageLabel+'</span></div>';
+   body+=rotationPlot(w,m,width);
+   const scale=w.max_relative_rotation_deg<1/60?3600:1;
+   body+='<div class="row attStats"><span>Peak '+angleValue(w.max_relative_rotation_deg,scale)+'</span><span>End '+angleValue(w.end_relative_rotation_deg,scale)+'</span></div>';
+   const norms=Array.isArray(w.norm_range)&&w.norm_range.length===2&&w.norm_range.every(num)?w.norm_range.map(v=>v.toFixed(9)).join(' – '):'Unavailable';
+   body+='<details><summary>Sample times and quality</summary><div class="info">First · '+attTime(w.first_sample)+' UTC<br>Last · '+attTime(w.last_sample)+' UTC<br>Quaternion norm · '+norms+'<br>'+esc(val(w.frame_status,'Frame convention unverified.'))+(w.source?'<br>'+esc(w.source):'')+'</div></details></div>';
+  }
+  return body+'</article>';
+ }).join('');
+}
+function focus(){
+ const box=$('focus');box.hidden=!selected.length;
+ box.innerHTML=selected.length?'<div class="row"><h2>'+(selected.length===2?'Overlapping plans · '+separation(...selected).toFixed(5)+'°':'Selected observation')+'</h2><button id="clear">Clear</button></div>'+selected.map(o=>'<div class="note">'+tag(o.mission)+' &nbsp; <strong>'+label(o)+'</strong> · '+esc(val(o.instrument))+'<br>'+stamp(o.t,true)+' to '+stamp(o.u,true)+' UTC · '+coord(o)+'<br>Program '+esc(val(o.program_id))+' · '+esc(val(o.id))+' · '+esc(val(o.status,'Status unknown'))+' · '+link(o.url,val(o.source,'Source unavailable'))+'<br>'+link(o.coordinate_source,val(o.coordinate_kind,'Coordinate type unknown'))+(o.fidelity?' · Schedule fidelity '+esc(o.fidelity):'')+'</div>').join(''):'';
+}
+function table(){
+ const t=now(),filter=$('range').value,mission=$('mission').value;
+ const list=(filter==='week'?week:filter==='next'?rows.filter(o=>o.t>=t||o.u>t):rows).filter(o=>mission==='both'||o.mission===mission);
+ const last=Math.max(0,Math.ceil(list.length/pageSize)-1);page=Math.min(last,Math.max(0,page));
+ const first=page*pageSize,visible=list.slice(first,first+pageSize);
+ $('listTitle').textContent=filter==='week'?'Observations in shown week':filter==='next'?'Upcoming observations':'All observations';
+ $('listInfo').textContent=filter==='next'?'Includes time windows in progress. Select a target for coordinates and source details.':'Select a target for coordinates and source details.';
+ $('tableContainer').innerHTML=!list.length?'<div class="empty">No matching entries. Check the snapshot coverage or select a different range.</div>':
+  '<table><thead><tr><th>Start UTC</th><th>Mission</th><th>Target</th><th>Instrument</th><th>Program</th><th>Source status</th></tr></thead><tbody>'+visible.map(o=>'<tr class="'+(selected.includes(o)?'picked':'')+'"><td class="time">'+stamp(o.t,true)+'</td><td>'+tag(o.mission)+'</td><td><button data-k="'+o.k+'">'+label(o)+'</button></td><td>'+esc(val(o.instrument))+'</td><td class="mono">'+esc(val(o.program_id))+'</td><td class="small">'+esc(val(o.status,'Unknown'))+'</td></tr>').join('')+'</tbody></table>';
+ $('summary').textContent=list.length?(first+1)+'–'+(first+visible.length)+' of '+list.length.toLocaleString()+' entries':'0 entries';
+ $('back').disabled=page===0;$('more').disabled=page>=last;$('pagination').hidden=!list.length;
+}
+function sources(){
+ const sources=Array.isArray(snapshot?.source_status)?snapshot.source_status.filter(Boolean):[];
+ $('sources').innerHTML=sources.map(r=>'<div class="source"><div>'+link(r.url,val(r.source,'Source')+(r.mission?' · '+r.mission:''))+'</div><div class="mono">'+esc(val(r.status,'Unknown'))+'</div><div class="small">'+esc(val(r.detail,'No details supplied.'))+'</div></div>').join('')||'<p class="notice">No source status records supplied.</p>';
+}
+function scheduleDelta(){
+ const d=snapshot?.schedule_comparison;
+ const box=$('scheduleDelta');
+ if(!d||d.status!=='comparable'){box.textContent='';return}
+ box.textContent='Shared-window comparison: '+val(d.unchanged,'0')+' unchanged · '+val(d.modified,'0')+' modified · '+(Array.isArray(d.newly_returned)?d.newly_returned.length:0)+' newly returned · '+(Array.isArray(d.not_returned)?d.not_returned.length:0)+' not returned. Not a full-mission execution audit.';
+}
+function draw(){
+ scheduleDelta();
+ week=rows.filter(sameWeek);
+ alerts();timeline();findPairs();sky();geometry();attitude();focus();table();sources();
+}
+function tick(){
+ const t=now();$('clock').textContent=stamp(t,true).slice(11);$('todayLabel').textContent=stamp(t).slice(0,10);
+ status(t);cards(t);moveLine(t);
+ const k=rows.filter(o=>o.t>=t||o.u>t).length;
+ if(k!==tickKey){tickKey=k;if($('range').value==='next')table()}
+}
+function fail(e){
+ issue=(e?.message||'Snapshot unavailable.')+(snapshot?' Displaying the last loaded data.':' Open a local snapshot to continue.');
+ alerts();status(now());
+}
+async function poll(){
+ if(!web||busy||mode==='file')return;
+ const id=++generation,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);busy=true;
+ try{
+  const res=await fetch('./snapshot.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
+  if(!res.ok)throw Error('Snapshot request failed (HTTP '+res.status+').');
+  const data=validate(await res.json());
+  if(generation!==id)return;
+  if(snapshot&&mode==='server'&&time(data.captured_at)<time(snapshot.captured_at))throw Error('Server returned an older snapshot.');
+  accept(data,'server');
+ }catch(e){if(generation===id)fail(e)}finally{busy=false;clearTimeout(timer)}
+}
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ const id=++generation;
+ try{const d=validate(JSON.parse(await f.text()));if(id===generation)accept(d,'file',f.name)}
+ catch(e){fail(e)}finally{$('file').value=''}
+};
+$('reload').onclick=()=>{if(mode==='file')mode='waiting';poll();status(now())};
+function changeWeek(t){
+ if(!num(t))return;
+ weekStart=midnight(t);selected=[];page=0;$('range').value='week';draw();
+}
+$('prev').onclick=()=>changeWeek(weekStart-7*DAY);
+$('next').onclick=()=>changeWeek(weekStart+7*DAY);
+$('base').onclick=()=>changeWeek(time(snapshot?.baseline));
+$('now').onclick=()=>changeWeek(now());
+$('back').onclick=()=>{page--;table()};$('more').onclick=()=>{page++;table()};
+for(const n of ['range','mission'])$(n).onchange=()=>{page=0;table()};
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('[data-k]'),pair=e.target.closest('[data-pair]');
+ if(hit)selected=rows.filter(o=>o.k===Number(hit.dataset.k));
+ else if(pair){const p=matched[Number(pair.dataset.pair)];if(!p)return;selected=[p.a,p.b]}
+ else if(e.target.id==='clear')selected=[];
+ else return;
+ if(selected.length&&num(selected[0].t)&&!sameWeek(selected[0]))weekStart=midnight(selected[0].t);
+ draw();
+ if(selected.length)$('focus').scrollIntoView({block:'nearest'});
+});
+let timer;
+window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{timeline();sky();geometry();attitude()},120)});
+draw();tick();
+try{const d=JSON.parse($('embedded').textContent);if(d)accept(d,'embedded')}catch(e){fail(e)}
+if(web){poll();setInterval(poll,60000)}
+setInterval(tick,1000);
+</script>
+</body>
+</html>
+
