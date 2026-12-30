@@ -1,11 +1,72 @@
 import json, math, unittest
 from datetime import datetime, timezone
-from collect import roman_rows,jwst_rows,horizons_state,angular,unit,cross,dot,alerts_for,schedule_comparison
+from unittest.mock import Mock
+from collect import capture_webb_visit
+from collect import roman_rows,jwst_rows,webb_visit,horizons_state,angular,unit,cross,dot,alerts_for,schedule_comparison
 from attitude import qangle, scalar_series, jwst_series, sample_attitude
 
 T=lambda s:datetime.fromisoformat(s.replace("Z","+00:00"))
 LO=T("2026-12-26T00:00:00Z")
 HI=T("2027-01-03T00:00:00Z")
+
+class WebbVisitTests(unittest.TestCase):
+    visit = "12498:5:1"
+    header = b"""<tr><th>Observation</th><th>Visit</th><th><a>Status</a></th>
+        <th>Target(s)</th><th>Templates</th><th>Hours</th>"""
+    row = b"""<tr><td>5</td><td>1</td><td>Scheduled</td><td>LHS_1140<br></td>
+        <td>MIRI Imaging<br></td><td>11.56</td>
+        <td>Dec 30, 2026 20:20:20</td><td>Dec 31, 2026 04:22:40</td></tr>"""
+    report = (b"<h1>Visit Status Report for JWST 12498</h1><table>" + header +
+        b"<th>Start Time (UT)</th><th>End Time (UT)</th></tr>" + row +
+        b"</table><table>" + header + b"""<th>Plan Windows</th></tr>
+        <tr><td>6</td><td>1</td><td>Implementation</td><td>LHS_1140<br></td>
+        <td>MIRI Imaging<br></td><td>11.57</td>
+        <td>Jun 21, 2027 - Jun 21, 2027 (2027.172 - 2027.172)</td></tr></table>""")
+
+    def test_visit_times(self):
+        for status in ("Scheduled", "Executed", "Collecting", "Archived"):
+            with self.subTest(status=status):
+                data = self.report.replace(b"Scheduled", status.encode())
+                v = webb_visit(data, "12498:005:001")
+                self.assertEqual((v["id"], v["status"], v["target"], v["instrument"]),
+                                 (self.visit, status, "LHS_1140", "MIRI Imaging"))
+                self.assertEqual(v["timing_kind"], "scheduled" if status == "Scheduled" else "actual")
+                self.assertEqual((v["start"], v["end"]), ("2026-12-30T20:20:20Z", "2026-12-31T04:22:40Z"))
+
+    def test_plan_windows_and_unknown_status_are_untimed(self):
+        report = self.report.replace(b"Scheduled", b"Unknown")
+        for visit, status in (("12498:6:1", "Implementation"), (self.visit, "Unknown")):
+            with self.subTest(status=status):
+                v = webb_visit(report, visit)
+                self.assertEqual((v["status"], v["timing_kind"], v["start"], v["end"]),
+                                 (status, "unavailable", None, None))
+
+    def test_invalid_or_absent_visit(self):
+        for visit in ("12498:5", "12498:five:1", "12498:0:1", "12498:5:-1",
+                      "12498:5:2", "12499:5:1"):
+            with self.subTest(visit=visit), self.assertRaises(ValueError):
+                webb_visit(self.report, visit)
+
+    def test_invalid_report(self):
+        for old, new in ((self.row, self.row * 2), (b"Scheduled", b""),
+                         (b"20:20:20", b"invalid"), (b"Dec 31", b"Dec 30")):
+            with self.subTest(field=old), self.assertRaises(ValueError):
+                webb_visit(self.report.replace(old, new), self.visit)
+
+    def test_capture_is_bounded_and_errors_do_not_confirm_execution(self):
+        cap = Mock()
+        cap.get.return_value = self.report
+        pin = capture_webb_visit(cap, "12498:005:001")
+        cap.get.assert_called_once_with("jwst_visits_12498",
+                                        "https://www.stsci.edu/jwst-program-info/visits/?program=12498")
+        self.assertEqual(pin["status"], "Scheduled")
+        self.assertIsNotNone(T(pin["checked_at"]).tzinfo)
+        cap.get.side_effect = TimeoutError("timeout")
+        failed = capture_webb_visit(cap, self.visit)
+        self.assertEqual(failed["id"], self.visit)
+        self.assertEqual(failed["error"], "timeout")
+        self.assertNotIn("status", failed)
+        self.assertNotIn("start", failed)
 
 class MonitorTests(unittest.TestCase):
     def test_roman(self):
