@@ -8,6 +8,11 @@ import sys
 import threading
 import time
 
+if __package__:
+    from .collect import visit_key
+else:
+    from collect import visit_key
+
 ROOT = Path(__file__).resolve().parent
 class DashboardHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):
@@ -30,6 +35,8 @@ def main():
     p.add_argument("--interval",type=int,default=900,help="Collector interval in seconds (minimum 300)")
     p.add_argument("--no-collect",action="store_true",help="Serve saved snapshot without network requests")
     p.add_argument("--roman-program",action="append",default=[])
+    p.add_argument("--webb-visit", type=visit_key, metavar="PROGRAM:OBS:VISIT",
+                   help="Pin a Webb visit with each collection (e.g. 12498:5:1)")
     p.add_argument("--attitude",action="store_true",help="Also collect a small archived attitude window from each mission")
     a=p.parse_args()
     if a.interval<300:p.error("minimum poll interval: 300 s")
@@ -37,6 +44,7 @@ def main():
     def refresh():
         cmd=[sys.executable,str(ROOT/"collect.py")]
         if a.attitude:cmd.append("--attitude")
+        if a.webb_visit:cmd.extend(["--webb-visit",a.webb_visit])
         for program in a.roman_program:cmd.extend(["--roman-program",program])
         while not stop.is_set():
             try:

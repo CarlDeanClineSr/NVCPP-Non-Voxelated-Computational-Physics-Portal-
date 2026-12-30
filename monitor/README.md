@@ -17,6 +17,22 @@ python monitor/serve.py --interval 900
 
 This **opt-in**, local-only service collects at startup and subsequently after the chosen interval (minimum 300 seconds), while it remains running. The display checks `snapshot.json` every minute and its UTC clock/ticker updates locally. Ctrl+C stops the service. No GitHub Actions, cloud jobs, tokens, subscriptions or data-product downloads are required. The server exposes only the dashboard and normalized snapshot, never raw evidence files. For Colab, clone/download this branch, run `collect.py` manually, and use the notebook's local HTTP port-display facility or download/open the generated JSON in the dashboard. Colab lifetimes limit unattended service.
 
+## Follow one Webb visit
+
+For LHS 1140 b, program 12498, observation 005, visit 1, run this from the repository root.
+
+```sh
+python monitor/serve.py --webb-visit 12498:5:1
+```
+
+Open http://127.0.0.1:8765. The pinned panel appears after the first collection. For a single snapshot use `python monitor/collect.py --webb-visit 12498:5:1`. Omit the option to skip this extra request. The server uses its usual interval of 15 minutes between collections. Browser refresh reads the local snapshot only.
+
+The panel follows the [STScI visit report](https://www.stsci.edu/jwst-program-info/visits/?program=12498) by program, observation and visit, even when the times change. It displays US Central time and UTC. A warning appears when the last check is over 30 minutes old. Raw reports and request metadata stay in the existing evidence directory. The separate `webb_visit` field leaves ACROSS rows, counts and schedule comparisons unchanged. Those weekly plans can differ from the visit report.
+
+- **Scheduled** gives the expected interval. The progress bar measures elapsed calendar time only. Reaching the end leaves execution unconfirmed. The billed Hours field never sets the interval.
+- **Executed**, **Collecting** and **Archived** use reported execution times per the [STScI definitions](https://www.stsci.edu/jwst-program-info/visit-help/?program=12498). Confirm public availability separately in MAST.
+- Other statuses, ambiguous records and failed lookups have no countdown. Follow the source link for details. A saved snapshot stays fixed until another collection succeeds.
+
 ## Archived measured attitude (opt in)
 The pilot now retrieves public Roman `SCF_AC_SDR_QBJ_1..4` JSON and JWST `SA_ZATTEST1..4` CSV samples directly from MAST; no API token was required for the tested requests. To sample the latest conservative window (three hours behind the collection time):
 

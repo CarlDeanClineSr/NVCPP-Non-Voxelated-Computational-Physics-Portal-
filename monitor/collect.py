@@ -14,6 +14,7 @@ BASELINE = datetime(2026, 12, 26, tzinfo=timezone.utc)
 ACROSS = "https://science.data.nasa.gov/across/api/v1"
 HORIZONS = "https://ssd.jpl.nasa.gov/api/horizons.api"
 ROMAN = "https://www.stsci.edu/roman-program-info/segments/"
+WEBB_REPORT = "https://www.stsci.edu/jwst-program-info/visits/"
 ROMAN_FIELDS = {"XMM-LSS": (35.7083333333, -4.75)}
 FIELD_SOURCE = "https://roman-docs.stsci.edu/roman-community-defined-surveys/high-latitude-wide-area-survey"
 MAX_BYTES = 16 * 1024 * 1024
@@ -76,6 +77,93 @@ class Tables(HTMLParser):
             self.row=None
         elif tag=="table" and self.table is not None:
             self.tables.append(self.table);self.table=None
+
+def visit_key(value):
+    """Canonical program:observation:visit, independent of any schedule times."""
+    if not re.fullmatch(r"[0-9]{1,6}:[0-9]{1,4}:[0-9]{1,4}", value):
+        raise ValueError("expected a numeric program:observation:visit")
+    parts = [int(part) for part in value.split(":")]
+    if min(parts) < 1:
+        raise ValueError("visit identifiers must be positive")
+    return ":".join(map(str, parts))
+
+
+class VisitTables(Tables):
+    def __init__(self):
+        super().__init__()
+        self.heading = []
+        self.in_heading = False
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if tag in ("title", "h1", "h2", "h3"):
+            self.in_heading = True
+
+    def handle_data(self, data):
+        super().handle_data(data)
+        if self.in_heading:
+            self.heading.append(data)
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if tag in ("title", "h1", "h2", "h3"):
+            self.in_heading = False
+
+
+def webb_visit(raw, visit_id):
+    """Read one STScI report row. Never infer execution from the clock or Hours."""
+    key = visit_key(visit_id)
+    program, obs, visit = map(int, key.split(":"))
+    parser = VisitTables()
+    parser.feed(raw.decode("utf-8", errors="replace"))
+    parser.close()
+    programs = re.findall(r"\bJWST\s+([0-9]+)\b", " ".join(parser.heading), re.I)
+    if set(map(int, programs)) != {program}:
+        raise ValueError("missing or inconsistent STScI program heading")
+
+    matches = []
+    required = {"Observation", "Visit", "Status", "Target(s)", "Templates"}
+    for table in parser.tables:
+        if not table or not required.issubset(table[0]):
+            continue
+        headers = table[0]
+        for cells in table[1:]:
+            row = dict(zip(headers, cells))
+            pair = (row.get("Observation", ""), row.get("Visit", ""))
+            if all(s.isdecimal() for s in pair) and tuple(map(int, pair)) == (obs, visit):
+                if len(headers) != len(cells) or len(headers) != len(set(headers)):
+                    raise ValueError("malformed STScI visit row")
+                matches.append(row)
+    if len(matches) != 1 or not matches[0]["Status"]:
+        raise ValueError(f"expected one unambiguous STScI status for {key}")
+    row = matches[0]
+    status = row["Status"].casefold()
+    kind = "unavailable"
+    if status == "scheduled":
+        kind = "scheduled"
+    elif status in ("executed", "collecting", "archived"):
+        kind = "actual"
+    start = end = None
+    if kind != "unavailable":
+        start, end = (parse_time(row.get(f"{field} Time (UT)")) for field in ("Start", "End"))
+        if not start or not end or end <= start:
+            raise ValueError("missing or invalid STScI visit interval")
+    return {"id": key, "target": row["Target(s)"], "instrument": row["Templates"],
+            "status": row["Status"], "timing_kind": kind,
+            "start": iso(start) if start else None, "end": iso(end) if end else None}
+
+
+def capture_webb_visit(cap, visit_id):
+    key = visit_key(visit_id)
+    program = key.split(":")[0]
+    url = request_url(WEBB_REPORT, {"program": program})
+    record = {"id": key, "url": url, "checked_at": iso(datetime.now(timezone.utc))}
+    try:
+        record.update(webb_visit(cap.get("jwst_visits_" + program, url), key))
+    except Exception as exc:
+        record["error"] = str(exc) or "STScI visit lookup failed"
+    return record
+
 
 def roman_rows(raw,program,lo,hi,url):
     parser=Tables();parser.feed(raw.decode("utf-8",errors="replace"))
@@ -219,7 +307,10 @@ def schedule_comparison(previous,current):
     return {"status":"comparable" if shared else "unavailable","previous_capture":previous.get("captured_at"),"common_start":iso(begin),"common_end":iso(end),"shared_scopes":[list(x) for x in sorted(shared)],"unchanged":len(common)-len(modified),"modified":len(modified),"newly_returned":[short(new[k]) for k in added],"not_returned":[short(old[k]) for k in missing],"ambiguous_duplicate_keys":len(ambiguous),"detail":"Only the overlapping reporting window and successful matching source scopes are compared. Newly returned or missing records are archive/report differences, not verified additions/cancellations or maneuvers."}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,default=Path(__file__).parent);p.add_argument("--roman-program",action="append",default=[]);p.add_argument("--days",type=int,default=7,choices=range(1,15));p.add_argument("--attitude",action="store_true",help="Opt in to bounded archived JWST/Roman quaternion sampling (default lag: 3h)");p.add_argument("--attitude-at",action="append",default=[],help="Explicit UTC window start; implies --attitude; maximum two 10-second windows");args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--out",type=Path,default=Path(__file__).parent);p.add_argument("--roman-program",action="append",default=[]);p.add_argument("--days",type=int,default=7,choices=range(1,15));p.add_argument("--attitude",action="store_true",help="Opt in to bounded archived JWST/Roman quaternion sampling (default lag: 3h)");p.add_argument("--attitude-at",action="append",default=[],help="Explicit UTC window start; implies --attitude; maximum two 10-second windows")
+    p.add_argument("--webb-visit", type=visit_key, metavar="PROGRAM:OBS:VISIT",
+                   help="Pin one STScI Webb visit independently of ACROSS (e.g. 12498:5:1)")
+    args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     now=datetime.now(timezone.utc);lo=max(BASELINE,now-timedelta(hours=24));hi=now+timedelta(days=args.days)
     if hi<=BASELINE:raise SystemExit("Monitor baseline is 2026-12-26 UTC")
@@ -262,6 +353,12 @@ def main():
             status.append({"mission":mission,"source":"MAST archived attitude","url":windows[0]["url"],"status":"ok" if len(valid)==len(windows) else "partial" if valid else "error","detail":f"{len(valid)}/{len(windows)} windows returned exact-time near-unit quaternions; {sum(w.get('sample_count',0) for w in valid)} samples. Frame/boresight unresolved."})
     rows.sort(key=lambda r:(r["start"],r["mission"],r["id"]))
     data={"schema_version":1,"captured_at":iso(now),"baseline":"2026-12-26","window_start":iso(lo),"window_end":iso(hi),"source_status":status,"observations":rows,"geometry":g,"alerts":alerts_for(rows,previous,lo,hi),"capture_records":cap.records,"attitude":att}
+    if args.webb_visit:
+        pin = capture_webb_visit(cap, args.webb_visit)
+        data["webb_visit"] = pin
+        status.append({"mission": "JWST", "source": "STScI visit report", "url": pin["url"],
+                       "status": "error" if "error" in pin else "ok",
+                       "detail": f'{pin["id"]} · {pin.get("status") or pin.get("error")}'})
     data["schedule_comparison"]=schedule_comparison(previous,data)
     for key,label in (("newly_returned","newly returned schedule record"),("not_returned","schedule record not returned")):
         for r in data["schedule_comparison"].get(key,[]):
